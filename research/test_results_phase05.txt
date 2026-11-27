@@ -1,0 +1,155 @@
+Phase 5 Release configuration and build
+-- Configuring done (0.0s)
+-- Generating done (0.0s)
+-- Build files have been written to: /tmp/rh05build
+[ 47%] Built target rh_core
+[ 68%] Built target rh_tests
+[ 68%] Built target rh_phase04_tests
+[ 89%] Built target rh_phase03_tests
+[ 89%] Built target rh_phase02_tests
+[ 94%] Building CXX object CMakeFiles/rh_phase05_tests.dir/tests/test_combat.cpp.o
+[100%] Linking CXX executable rh_phase05_tests
+[100%] Built target rh_phase05_tests
+Internal ctest changing into directory: /tmp/rh05build
+UpdateCTestConfiguration  from :/tmp/rh05build/DartConfiguration.tcl
+UpdateCTestConfiguration  from :/tmp/rh05build/DartConfiguration.tcl
+Test project /tmp/rh05build
+Constructing a list of tests
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 1
+    Start 1: rh_core_tests
+
+1: Test command: /tmp/rh05build/rh_tests
+1: Working Directory: /tmp/rh05build
+1: Test timeout computed to be: 10000000
+1: PASS process transitions and callbacks
+1: PASS screen settings
+1: PASS asset initialization and cleanup
+1: PASS frame clock and integer wraparound
+1: PASS application lifecycle and frame order
+1/5 Test #1: rh_core_tests ....................   Passed    0.00 sec
+test 2
+    Start 2: rh_phase02_tests
+
+2: Test command: /tmp/rh05build/rh_phase02_tests
+2: Working Directory: /tmp/rh05build
+2: Test timeout computed to be: 10000000
+2: PASS options
+2: PASS sound bank
+2: PASS init/final state machine
+2: PASS init failure paths
+2: PASS nested game controller
+2/5 Test #2: rh_phase02_tests .................   Passed    0.00 sec
+test 3
+    Start 3: rh_phase03_tests
+
+3: Test command: /tmp/rh05build/rh_phase03_tests
+3: Working Directory: /tmp/rh05build
+3: Test timeout computed to be: 10000000
+3: Phase 3: 10 test groups passed
+3/5 Test #3: rh_phase03_tests .................   Passed    0.00 sec
+test 4
+    Start 4: rh_phase04_tests
+
+4: Test command: /tmp/rh05build/rh_phase04_tests
+4: Working Directory: /tmp/rh05build
+4: Test timeout computed to be: 10000000
+4: Phase 4: 10 test groups passed
+4/5 Test #4: rh_phase04_tests .................   Passed    0.00 sec
+test 5
+    Start 5: rh_phase05_tests
+
+5: Test command: /tmp/rh05build/rh_phase05_tests
+5: Working Directory: /tmp/rh05build
+5: Test timeout computed to be: 10000000
+5: Phase 5: 14 test groups passed
+5/5 Test #5: rh_phase05_tests .................   Passed    0.01 sec
+
+100% tests passed, 0 tests failed out of 5
+
+Total Test time (real) =   0.02 sec
+
+Phase 5 Debug build, AddressSanitizer and UndefinedBehaviorSanitizer (leak detection enabled)
+-- The CXX compiler identification is GNU 14.2.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done (0.3s)
+-- Generating done (0.0s)
+-- Build files have been written to: /tmp/rh05asan
+[ 47%] Built target rh_core
+[ 57%] Built target rh_tests
+[ 68%] Built target rh_phase02_tests
+[ 78%] Built target rh_phase04_tests
+[ 89%] Built target rh_phase03_tests
+[ 94%] Building CXX object CMakeFiles/rh_phase05_tests.dir/tests/test_combat.cpp.o
+[100%] Linking CXX executable rh_phase05_tests
+[100%] Built target rh_phase05_tests
+Internal ctest changing into directory: /tmp/rh05asan
+UpdateCTestConfiguration  from :/tmp/rh05asan/DartConfiguration.tcl
+UpdateCTestConfiguration  from :/tmp/rh05asan/DartConfiguration.tcl
+Test project /tmp/rh05asan
+Constructing a list of tests
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 1
+    Start 1: rh_core_tests
+
+1: Test command: /tmp/rh05asan/rh_tests
+1: Working Directory: /tmp/rh05asan
+1: Test timeout computed to be: 10000000
+1: PASS process transitions and callbacks
+1: PASS screen settings
+1: PASS asset initialization and cleanup
+1: PASS frame clock and integer wraparound
+1: PASS application lifecycle and frame order
+1/5 Test #1: rh_core_tests ....................   Passed    0.01 sec
+test 2
+    Start 2: rh_phase02_tests
+
+2: Test command: /tmp/rh05asan/rh_phase02_tests
+2: Working Directory: /tmp/rh05asan
+2: Test timeout computed to be: 10000000
+2: PASS options
+2: PASS sound bank
+2: PASS init/final state machine
+2: PASS init failure paths
+2: PASS nested game controller
+2/5 Test #2: rh_phase02_tests .................   Passed    0.01 sec
+test 3
+    Start 3: rh_phase03_tests
+
+3: Test command: /tmp/rh05asan/rh_phase03_tests
+3: Working Directory: /tmp/rh05asan
+3: Test timeout computed to be: 10000000
+3: Phase 3: 10 test groups passed
+3/5 Test #3: rh_phase03_tests .................   Passed    0.09 sec
+test 4
+    Start 4: rh_phase04_tests
+
+4: Test command: /tmp/rh05asan/rh_phase04_tests
+4: Working Directory: /tmp/rh05asan
+4: Test timeout computed to be: 10000000
+4: Phase 4: 10 test groups passed
+4/5 Test #4: rh_phase04_tests .................   Passed    0.01 sec
+test 5
+    Start 5: rh_phase05_tests
+
+5: Test command: /tmp/rh05asan/rh_phase05_tests
+5: Working Directory: /tmp/rh05asan
+5: Test timeout computed to be: 10000000
+5: Phase 5: 14 test groups passed
+5/5 Test #5: rh_phase05_tests .................   Passed    0.14 sec
+
+100% tests passed, 0 tests failed out of 5
+
+Total Test time (real) =   0.27 sec

@@ -1,0 +1,32 @@
+Release build: GCC C++17; CMake targets rh_core, rh_tests, rh_phase02_tests.
+Internal ctest changing into directory: /tmp/rh_phase02_build
+Test project /tmp/rh_phase02_build
+    Start 1: rh_core_tests
+1/2 Test #1: rh_core_tests ....................   Passed    0.00 sec
+    Start 2: rh_phase02_tests
+2/2 Test #2: rh_phase02_tests .................   Passed    0.00 sec
+
+100% tests passed, 0 tests failed out of 2
+
+Total Test time (real) =   0.00 sec
+PASS process transitions and callbacks
+PASS screen settings
+PASS asset initialization and cleanup
+PASS frame clock and integer wraparound
+PASS application lifecycle and frame order
+PASS options
+PASS sound bank
+PASS init/final state machine
+PASS init failure paths
+PASS nested game controller
+Debug build: AddressSanitizer and UndefinedBehaviorSanitizer.
+Internal ctest changing into directory: /tmp/rh_phase02_sanitize
+Test project /tmp/rh_phase02_sanitize
+    Start 1: rh_core_tests
+1/2 Test #1: rh_core_tests ....................   Passed    0.02 sec
+    Start 2: rh_phase02_tests
+2/2 Test #2: rh_phase02_tests .................   Passed    0.01 sec
+
+100% tests passed, 0 tests failed out of 2
+
+Total Test time (real) =   0.03 sec

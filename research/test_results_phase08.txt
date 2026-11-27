@@ -1,0 +1,124 @@
+=== SDL source build and version ===
+[ 98%] Building C object CMakeFiles/SDL3-static.dir/src/gpu/vulkan/SDL_gpu_vulkan.c.o
+[ 99%] Building C object CMakeFiles/SDL3-static.dir/src/sensor/dummy/SDL_dummysensor.c.o
+[ 99%] Building C object CMakeFiles/SDL3-static.dir/src/main/generic/SDL_sysmain_callbacks.c.o
+[100%] Linking C static library libSDL3.a
+[100%] Built target SDL3-static
+
+=== Final Release compile ===
+-- Configuring done (0.0s)
+-- Generating done (0.0s)
+-- Build files have been written to: /tmp/rh08/gamebuild
+[  3%] Building CXX object CMakeFiles/rh_core.dir/src/session.cpp.o
+[  6%] Linking CXX static library librh_core.a
+[ 44%] Built target rh_core
+[ 48%] Linking CXX executable rh_phase03_tests
+[ 51%] Linking CXX executable rh_phase04_tests
+[ 55%] Linking CXX executable rh_phase02_tests
+[ 58%] Linking CXX executable rh_tests
+[ 62%] Built target rh_phase03_tests
+[ 65%] Built target rh_phase04_tests
+[ 68%] Built target rh_phase02_tests
+[ 72%] Built target rh_tests
+[ 75%] Linking CXX executable rh_phase05_tests
+[ 79%] Linking CXX executable rh_phase06_tests
+[ 82%] Building CXX object CMakeFiles/rh_phase07_tests.dir/tests/test_session.cpp.o
+[ 86%] Building CXX object CMakeFiles/rayhound.dir/src/sdl_frontend.cpp.o
+[ 93%] Built target rh_phase05_tests
+[ 93%] Built target rh_phase06_tests
+[ 96%] Linking CXX executable rh_phase07_tests
+[ 96%] Built target rh_phase07_tests
+[100%] Linking CXX executable rayhound
+[100%] Built target rayhound
+
+=== Final Release CTest ===
+Internal ctest changing into directory: /tmp/rh08/gamebuild
+Test project /tmp/rh08/gamebuild
+      Start 11: rh_sdl_replay_smoke
+      Start 10: rh_sdl_game_smoke
+      Start 13: rh_sdl_audio_smoke
+ 1/13 Test #10: rh_sdl_game_smoke ................   Passed    2.88 sec
+      Start 12: rh_sdl_ui_smoke
+ 2/13 Test #11: rh_sdl_replay_smoke ..............   Passed    2.95 sec
+      Start  9: rh_sdl_title_smoke
+ 3/13 Test  #9: rh_sdl_title_smoke ...............   Passed    0.12 sec
+      Start  8: rh_original_replay_fixtures
+ 4/13 Test  #8: rh_original_replay_fixtures ......   Passed    0.01 sec
+      Start  5: rh_phase05_tests
+ 5/13 Test  #5: rh_phase05_tests .................   Passed    0.01 sec
+      Start  6: rh_phase06_tests
+ 6/13 Test  #6: rh_phase06_tests .................   Passed    0.01 sec
+      Start  7: rh_phase07_tests
+ 7/13 Test  #7: rh_phase07_tests .................   Passed    0.00 sec
+      Start  3: rh_phase03_tests
+ 8/13 Test  #3: rh_phase03_tests .................   Passed    0.00 sec
+      Start  4: rh_phase04_tests
+ 9/13 Test  #4: rh_phase04_tests .................   Passed    0.00 sec
+      Start  2: rh_phase02_tests
+10/13 Test  #2: rh_phase02_tests .................   Passed    0.00 sec
+      Start  1: rh_core_tests
+11/13 Test  #1: rh_core_tests ....................   Passed    0.00 sec
+12/13 Test #13: rh_sdl_audio_smoke ...............   Passed    3.14 sec
+13/13 Test #12: rh_sdl_ui_smoke ..................   Passed    0.27 sec
+
+100% tests passed, 0 tests failed out of 13
+
+Total Test time (real) =   3.15 sec
+
+=== Final sanitizer CTest (reconstructed C++ instrumented) ===
+Internal ctest changing into directory: /tmp/rh08/gameasan
+Test project /tmp/rh08/gameasan
+      Start 13: rh_sdl_audio_smoke
+      Start 10: rh_sdl_game_smoke
+      Start 11: rh_sdl_replay_smoke
+ 1/13 Test #11: rh_sdl_replay_smoke ..............   Passed    4.39 sec
+      Start 12: rh_sdl_ui_smoke
+ 2/13 Test #10: rh_sdl_game_smoke ................   Passed    4.45 sec
+      Start  5: rh_phase05_tests
+ 3/13 Test #13: rh_sdl_audio_smoke ...............   Passed    4.55 sec
+      Start  6: rh_phase06_tests
+ 4/13 Test  #5: rh_phase05_tests .................   Passed    0.17 sec
+      Start  8: rh_original_replay_fixtures
+ 5/13 Test  #6: rh_phase06_tests .................   Passed    0.20 sec
+      Start  9: rh_sdl_title_smoke
+ 6/13 Test  #8: rh_original_replay_fixtures ......   Passed    0.17 sec
+      Start  3: rh_phase03_tests
+ 7/13 Test #12: rh_sdl_ui_smoke ..................   Passed    0.53 sec
+      Start  7: rh_phase07_tests
+ 8/13 Test  #3: rh_phase03_tests .................   Passed    0.14 sec
+      Start  4: rh_phase04_tests
+ 9/13 Test  #4: rh_phase04_tests .................   Passed    0.02 sec
+      Start  1: rh_core_tests
+10/13 Test  #1: rh_core_tests ....................   Passed    0.01 sec
+      Start  2: rh_phase02_tests
+11/13 Test  #2: rh_phase02_tests .................   Passed    0.01 sec
+12/13 Test  #9: rh_sdl_title_smoke ...............   Passed    0.23 sec
+13/13 Test  #7: rh_phase07_tests .................   Passed    0.08 sec
+
+100% tests passed, 0 tests failed out of 13
+
+Total Test time (real) =   5.00 sec
+
+=== Full replay renderer smoke, before final minor rendering fixes ===
+SDL 3004020 renderer=software textures=10 audio=10
+smoke frames=1501 draw_calls=244 phase=2 stage=10 elapsed=1341 score=169400 audio_loaded=10 cues=388
+SDL 3004020 renderer=software textures=10 audio=10
+smoke frames=1426 draw_calls=204 phase=2 stage=6 elapsed=1266 score=246100 audio_loaded=10 cues=168
+
+=== Direct SDL source configuration ===
+-- 
+-- Configuring done (24.3s)
+-- Generating done (0.0s)
+-- Build files have been written to: /tmp/rh08/direct_config
+
+=== Asset conversion ===
+/tmp/rh08/original/wav/sy_push.wav
+/tmp/rh08/original/wav/sy_sel.wav
+/tmp/rh08/original/wav/gm_bomb_em1.wav
+/tmp/rh08/original/wav/gm_bomb_em2.wav
+/tmp/rh08/original/wav/gm_bomb_pl.wav
+/tmp/rh08/original/wav/gm_boost.wav
+/tmp/rh08/original/wav/gm_capture.wav
+/tmp/rh08/original/wav/gm_fire_em.wav
+/tmp/rh08/original/wav/gm_generate.wav
+/tmp/rh08/original/wav/gm_strike.wav

@@ -1,0 +1,200 @@
+RAY-HOUND 0.93 original executable SHA256: 66c03ec361a55452632eea529c0fcc22f191f760dd669a5eb32548425cbd772b
+Static inspection with GNU objdump; not executed.
+
+Recovered projectile collision dispatcher
+
+rh.exe:     file format pei-i386
+
+
+Disassembly of section .text:
+
+004035f0 <.text+0x25f0>:
+  4035f0:	8b 4c 24 04          	mov    ecx,DWORD PTR [esp+0x4]
+  4035f4:	f6 41 0c 05          	test   BYTE PTR [ecx+0xc],0x5
+  4035f8:	75 38                	jne    0x403632
+  4035fa:	8b 81 94 00 00 00    	mov    eax,DWORD PTR [ecx+0x94]
+  403600:	a8 02                	test   al,0x2
+  403602:	74 2e                	je     0x403632
+  403604:	c1 e8 08             	shr    eax,0x8
+  403607:	51                   	push   ecx
+  403608:	83 c1 44             	add    ecx,0x44
+  40360b:	a8 01                	test   al,0x1
+  40360d:	74 13                	je     0x403622
+  40360f:	68 d0 32 40 00       	push   0x4032d0
+  403614:	51                   	push   ecx
+  403615:	b9 84 c2 44 00       	mov    ecx,0x44c284
+  40361a:	e8 31 9f 00 00       	call   0x40d550
+  40361f:	b0 01                	mov    al,0x1
+  403621:	c3                   	ret
+  403622:	68 50 35 40 00       	push   0x403550
+  403627:	51                   	push   ecx
+  403628:	b9 78 c2 44 00       	mov    ecx,0x44c278
+  40362d:	e8 1e 9f 00 00       	call   0x40d550
+  403632:	b0 01                	mov    al,0x1
+  403634:	c3                   	ret
+
+Recovered player boost formation lock
+
+rh.exe:     file format pei-i386
+
+
+Disassembly of section .text:
+
+00403af0 <.text+0x2af0>:
+  403af0:	8b 44 24 0c          	mov    eax,DWORD PTR [esp+0xc]
+  403af4:	8b 54 24 10          	mov    edx,DWORD PTR [esp+0x10]
+  403af8:	8b 48 10             	mov    ecx,DWORD PTR [eax+0x10]
+  403afb:	8b 82 b8 00 00 00    	mov    eax,DWORD PTR [edx+0xb8]
+  403b01:	85 c0                	test   eax,eax
+  403b03:	74 05                	je     0x403b0a
+  403b05:	3b 41 18             	cmp    eax,DWORD PTR [ecx+0x18]
+  403b08:	75 22                	jne    0x403b2c
+  403b0a:	83 b9 b0 00 00 00 05 	cmp    DWORD PTR [ecx+0xb0],0x5
+  403b11:	73 19                	jae    0x403b2c
+  403b13:	8b 41 18             	mov    eax,DWORD PTR [ecx+0x18]
+  403b16:	89 82 b8 00 00 00    	mov    DWORD PTR [edx+0xb8],eax
+  403b1c:	8b 82 a8 00 00 00    	mov    eax,DWORD PTR [edx+0xa8]
+  403b22:	8b 52 60             	mov    edx,DWORD PTR [edx+0x60]
+  403b25:	50                   	push   eax
+  403b26:	52                   	push   edx
+  403b27:	e8 54 1c 00 00       	call   0x405780
+  403b2c:	b0 01                	mov    al,0x1
+  403b2e:	c3                   	ret
+
+Boost termination
+
+rh.exe:     file format pei-i386
+
+
+Disassembly of section .text:
+
+004041c3 <.text+0x31c3>:
+  4041c3:	d9 44 24 10          	fld    DWORD PTR [esp+0x10]
+  4041c7:	d8 0d 7c 16 44 00    	fmul   DWORD PTR ds:0x44167c
+  4041cd:	d8 ae a8 00 00 00    	fsubr  DWORD PTR [esi+0xa8]
+  4041d3:	d8 15 a4 9a 44 00    	fcom   DWORD PTR ds:0x449aa4
+  4041d9:	d9 96 a8 00 00 00    	fst    DWORD PTR [esi+0xa8]
+  4041df:	df e0                	fnstsw ax
+  4041e1:	f6 c4 41             	test   ah,0x41
+  4041e4:	7a 3c                	jp     0x404222
+  4041e6:	89 be a8 00 00 00    	mov    DWORD PTR [esi+0xa8],edi
+  4041ec:	dd d8                	fstp   st(0)
+  4041ee:	89 be a0 00 00 00    	mov    DWORD PTR [esi+0xa0],edi
+  4041f4:	89 be 9c 00 00 00    	mov    DWORD PTR [esi+0x9c],edi
+  4041fa:	81 a6 94 00 00 00 ff 	and    DWORD PTR [esi+0x94],0xfffffdff
+  404201:	fd ff ff 
+  404204:	66 89 be b0 00 00 00 	mov    WORD PTR [esi+0xb0],di
+  40420b:	c7 86 ac 00 00 00 cd 	mov    DWORD PTR [esi+0xac],0x3e4ccccd
+  404212:	cc 4c 3e 
+  404215:	c7 44 24 20 00 00 20 	mov    DWORD PTR [esp+0x20],0x42200000
+  40421c:	42 
+  40421d:	e9 7c 01 00 00       	jmp    0x40439e
+
+Enemy base score
+
+rh.exe:     file format pei-i386
+
+
+Disassembly of section .text:
+
+00404450 <.text+0x3450>:
+  404450:	b8 64 00 00 00       	mov    eax,0x64
+  404455:	c3                   	ret
+
+Enemy braking, exact zero handling
+
+rh.exe:     file format pei-i386
+
+
+Disassembly of section .text:
+
+00405bb5 <.text+0x4bb5>:
+  405bb5:	d9 86 cc 00 00 00    	fld    DWORD PTR [esi+0xcc]
+  405bbb:	d8 1d a4 9a 44 00    	fcomp  DWORD PTR ds:0x449aa4
+  405bc1:	df e0                	fnstsw ax
+  405bc3:	f6 c4 41             	test   ah,0x41
+  405bc6:	75 71                	jne    0x405c39
+  405bc8:	d9 86 cc 00 00 00    	fld    DWORD PTR [esi+0xcc]
+  405bce:	d9 44 24 10          	fld    DWORD PTR [esp+0x10]
+  405bd2:	d8 0d 84 17 44 00    	fmul   DWORD PTR ds:0x441784
+  405bd8:	d8 ae cc 00 00 00    	fsubr  DWORD PTR [esi+0xcc]
+  405bde:	d8 15 a4 9a 44 00    	fcom   DWORD PTR ds:0x449aa4
+  405be4:	d9 96 cc 00 00 00    	fst    DWORD PTR [esi+0xcc]
+  405bea:	df e0                	fnstsw ax
+  405bec:	f6 c4 05             	test   ah,0x5
+  405bef:	7a 20                	jp     0x405c11
+  405bf1:	8b 86 b0 00 00 00    	mov    eax,DWORD PTR [esi+0xb0]
+  405bf7:	dd d8                	fstp   st(0)
+  405bf9:	3b c3                	cmp    eax,ebx
+  405bfb:	dd d8                	fstp   st(0)
+  405bfd:	c7 86 cc 00 00 00 00 	mov    DWORD PTR [esi+0xcc],0x0
+  405c04:	00 00 00 
+  405c07:	75 30                	jne    0x405c39
+  405c09:	09 be 94 00 00 00    	or     DWORD PTR [esi+0x94],edi
+  405c0f:	eb 28                	jmp    0x405c39
+  405c11:	de f1                	fdivrp st(1),st
+  405c13:	8b 44 24 10          	mov    eax,DWORD PTR [esp+0x10]
+  405c17:	50                   	push   eax
+  405c18:	8b ce                	mov    ecx,esi
+  405c1a:	d9 c0                	fld    st(0)
+  405c1c:	d8 8e d0 00 00 00    	fmul   DWORD PTR [esi+0xd0]
+  405c22:	d9 9e d0 00 00 00    	fstp   DWORD PTR [esi+0xd0]
+  405c28:	d8 8e d4 00 00 00    	fmul   DWORD PTR [esi+0xd4]
+  405c2e:	d9 9e d4 00 00 00    	fstp   DWORD PTR [esi+0xd4]
+
+Spawn effect age >3
+
+rh.exe:     file format pei-i386
+
+
+Disassembly of section .text:
+
+004069d0 <.text+0x59d0>:
+  4069d0:	d9 05 c4 e0 45 00    	fld    DWORD PTR ds:0x45e0c4
+  4069d6:	56                   	push   esi
+  4069d7:	d9 c0                	fld    st(0)
+  4069d9:	8b f1                	mov    esi,ecx
+  4069db:	d8 c1                	fadd   st,st(1)
+  4069dd:	d8 86 9c 00 00 00    	fadd   DWORD PTR [esi+0x9c]
+  4069e3:	d8 15 24 17 44 00    	fcom   DWORD PTR ds:0x441724
+  4069e9:	d9 96 9c 00 00 00    	fst    DWORD PTR [esi+0x9c]
+  4069ef:	df e0                	fnstsw ax
+  4069f1:	f6 c4 41             	test   ah,0x41
+  4069f4:	75 0f                	jne    0x406a05
+  4069f6:	8b 46 0c             	mov    eax,DWORD PTR [esi+0xc]
+  4069f9:	dd d8                	fstp   st(0)
+  4069fb:	83 c8 02             	or     eax,0x2
+  4069fe:	dd d8                	fstp   st(0)
+  406a00:	89 46 0c             	mov    DWORD PTR [esi+0xc],eax
+  406a03:	5e                   	pop    esi
+  406a04:	c3                   	ret
+  406a05:	d8 15 70 16 44 00    	fcom   DWORD PTR ds:0x441670
+  406a0b:	df e0                	fnstsw ax
+  406a0d:	f6 c4 41             	test   ah,0x41
+  406a10:	75 19                	jne    0x406a2b
+  406a12:	dd 05 88 18 44 00    	fld    QWORD PTR ds:0x441888
+  406a18:	d8 e1                	fsub   st,st(1)
+  406a1a:	dc 0d 80 18 44 00    	fmul   QWORD PTR ds:0x441880
+  406a20:	e8 a7 bc 02 00       	call   0x4326cc
+  406a25:	88 86 a3 00 00 00    	mov    BYTE PTR [esi+0xa3],al
+  406a2b:	d8 15 b4 16 44 00    	fcom   DWORD PTR ds:0x4416b4
+  406a31:	df e0                	fnstsw ax
+  406a33:	f6 c4 41             	test   ah,0x41
+  406a36:	75 0e                	jne    0x406a46
+  406a38:	dd d8                	fstp   st(0)
+  406a3a:	c7 86 a4 00 00 00 00 	mov    DWORD PTR [esi+0xa4],0x3f800000
+  406a41:	00 80 3f 
+  406a44:	eb 06                	jmp    0x406a4c
+  406a46:	d9 9e a4 00 00 00    	fstp   DWORD PTR [esi+0xa4]
+  406a4c:	d8 0d 00 15 44 00    	fmul   DWORD PTR ds:0x441500
+  406a52:	8b ce                	mov    ecx,esi
+  406a54:	d8 86 a8 00 00 00    	fadd   DWORD PTR [esi+0xa8]
+  406a5a:	d9 9e a8 00 00 00    	fstp   DWORD PTR [esi+0xa8]
+  406a60:	8b 06                	mov    eax,DWORD PTR [esi]
+  406a62:	5e                   	pop    esi
+  406a63:	ff                   	.byte 0xff
+  406a64:	60                   	pusha
+
+Static table 0044C25C: 0045DD68, 0045DD78, 0045DD84, 0045DD90, 0045DDA0, 00000000
+Enemy vtable 00441680 +44: 0x404450
+Floating comparison constants: 00449AA4=0.0, 00441724=3.0, 00441670=2.0, 004416B4=1.0

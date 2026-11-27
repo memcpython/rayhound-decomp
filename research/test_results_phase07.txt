@@ -1,0 +1,148 @@
+PHASE 7 RELEASE BUILD (GNU C++)
+-- Configuring done (0.0s)
+-- Generating done (0.0s)
+-- Build files have been written to: /tmp/rh7build
+[  7%] Building CXX object CMakeFiles/rh_core.dir/src/player.cpp.o
+[  7%] Building CXX object CMakeFiles/rh_core.dir/src/entities.cpp.o
+[ 11%] Building CXX object CMakeFiles/rh_core.dir/src/app_states.cpp.o
+[ 14%] Building CXX object CMakeFiles/rh_core.dir/src/combat.cpp.o
+[ 18%] Building CXX object CMakeFiles/rh_core.dir/src/effects.cpp.o
+[ 22%] Building CXX object CMakeFiles/rh_core.dir/src/collision.cpp.o
+[ 25%] Building CXX object CMakeFiles/rh_core.dir/src/persistence.cpp.o
+[ 29%] Building CXX object CMakeFiles/rh_core.dir/src/session.cpp.o
+[ 33%] Linking CXX static library librh_core.a
+[ 48%] Built target rh_core
+[ 51%] Building CXX object CMakeFiles/rh_phase04_tests.dir/tests/test_player.cpp.o
+[ 55%] Building CXX object CMakeFiles/rh_phase03_tests.dir/tests/test_entities.cpp.o
+[ 59%] Building CXX object CMakeFiles/rh_phase02_tests.dir/tests/test_states.cpp.o
+[ 62%] Linking CXX executable rh_tests
+[ 66%] Built target rh_tests
+[ 70%] Building CXX object CMakeFiles/rh_phase05_tests.dir/tests/test_combat.cpp.o
+[ 74%] Linking CXX executable rh_phase04_tests
+[ 74%] Built target rh_phase04_tests
+[ 77%] Building CXX object CMakeFiles/rh_phase06_tests.dir/tests/test_collision.cpp.o
+[ 81%] Linking CXX executable rh_phase03_tests
+[ 85%] Linking CXX executable rh_phase02_tests
+[ 85%] Built target rh_phase03_tests
+[ 88%] Building CXX object CMakeFiles/rh_phase07_tests.dir/tests/test_session.cpp.o
+[ 92%] Linking CXX executable rh_phase05_tests
+[ 92%] Built target rh_phase02_tests
+[ 92%] Built target rh_phase05_tests
+[ 96%] Linking CXX executable rh_phase06_tests
+[ 96%] Built target rh_phase06_tests
+[100%] Linking CXX executable rh_phase07_tests
+[100%] Built target rh_phase07_tests
+Internal ctest changing into directory: /tmp/rh7build
+Test project /tmp/rh7build
+    Start 1: rh_core_tests
+1/8 Test #1: rh_core_tests ....................   Passed    0.00 sec
+    Start 2: rh_phase02_tests
+2/8 Test #2: rh_phase02_tests .................   Passed    0.00 sec
+    Start 3: rh_phase03_tests
+3/8 Test #3: rh_phase03_tests .................   Passed    0.01 sec
+    Start 4: rh_phase04_tests
+4/8 Test #4: rh_phase04_tests .................   Passed    0.00 sec
+    Start 5: rh_phase05_tests
+5/8 Test #5: rh_phase05_tests .................   Passed    0.01 sec
+    Start 6: rh_phase06_tests
+6/8 Test #6: rh_phase06_tests .................   Passed    0.01 sec
+    Start 7: rh_phase07_tests
+7/8 Test #7: rh_phase07_tests .................   Passed    0.01 sec
+    Start 8: rh_original_replay_fixtures
+8/8 Test #8: rh_original_replay_fixtures ......   Passed    0.01 sec
+
+100% tests passed, 0 tests failed out of 8
+
+Total Test time (real) =   0.05 sec
+
+Original demo fixture details (Release):
+demo01.rec: 1501 samples, exact round-trip, simulated score=169400, time=4659, hits=2
+demo02.rec: 1426 samples, exact round-trip, simulated score=246100, time=3056, hits=2
+
+Per-suite test group counts:
+PASS process transitions and callbacks
+PASS screen settings
+PASS asset initialization and cleanup
+PASS frame clock and integer wraparound
+PASS application lifecycle and frame order
+PASS options
+PASS sound bank
+PASS init/final state machine
+PASS init failure paths
+PASS nested game controller
+Phase 3: 10 test groups passed
+Phase 4: 10 test groups passed
+Phase 5 + binary correction: 15 test groups passed
+Phase 6 + binary correction: 18 test groups passed
+Phase 7: 18 test groups passed
+
+PHASE 7 DEBUG ASAN + UBSAN (Clang C++)
+-- The CXX compiler identification is Clang 17.0.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/local/swift/usr/bin/clang++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done (0.5s)
+-- Generating done (0.0s)
+-- Build files have been written to: /tmp/rh7asan
+[  3%] Building CXX object CMakeFiles/rh_core.dir/src/app_info.cpp.o
+[ 11%] Building CXX object CMakeFiles/rh_core.dir/src/frame_clock.cpp.o
+[ 11%] Building CXX object CMakeFiles/rh_core.dir/src/app_main.cpp.o
+[ 14%] Building CXX object CMakeFiles/rh_core.dir/src/process.cpp.o
+[ 18%] Building CXX object CMakeFiles/rh_core.dir/src/app_states.cpp.o
+[ 22%] Building CXX object CMakeFiles/rh_core.dir/src/entities.cpp.o
+[ 25%] Building CXX object CMakeFiles/rh_core.dir/src/player.cpp.o
+[ 29%] Building CXX object CMakeFiles/rh_core.dir/src/combat.cpp.o
+[ 33%] Building CXX object CMakeFiles/rh_core.dir/src/effects.cpp.o
+[ 37%] Building CXX object CMakeFiles/rh_core.dir/src/collision.cpp.o
+[ 40%] Building CXX object CMakeFiles/rh_core.dir/src/persistence.cpp.o
+[ 44%] Building CXX object CMakeFiles/rh_core.dir/src/session.cpp.o
+[ 48%] Linking CXX static library librh_core.a
+[ 48%] Built target rh_core
+[ 59%] Building CXX object CMakeFiles/rh_phase02_tests.dir/tests/test_states.cpp.o
+[ 59%] Building CXX object CMakeFiles/rh_phase04_tests.dir/tests/test_player.cpp.o
+[ 59%] Building CXX object CMakeFiles/rh_phase03_tests.dir/tests/test_entities.cpp.o
+[ 62%] Building CXX object CMakeFiles/rh_tests.dir/tests/test_main.cpp.o
+[ 66%] Linking CXX executable rh_tests
+[ 70%] Linking CXX executable rh_phase04_tests
+[ 74%] Linking CXX executable rh_phase02_tests
+[ 74%] Built target rh_tests
+[ 74%] Built target rh_phase04_tests
+[ 81%] Building CXX object CMakeFiles/rh_phase06_tests.dir/tests/test_collision.cpp.o
+[ 81%] Building CXX object CMakeFiles/rh_phase05_tests.dir/tests/test_combat.cpp.o
+[ 81%] Built target rh_phase02_tests
+[ 85%] Building CXX object CMakeFiles/rh_phase07_tests.dir/tests/test_session.cpp.o
+[ 88%] Linking CXX executable rh_phase03_tests
+[ 88%] Built target rh_phase03_tests
+[ 92%] Linking CXX executable rh_phase06_tests
+[ 96%] Linking CXX executable rh_phase05_tests
+[ 96%] Built target rh_phase06_tests
+[ 96%] Built target rh_phase05_tests
+[100%] Linking CXX executable rh_phase07_tests
+[100%] Built target rh_phase07_tests
+Internal ctest changing into directory: /tmp/rh7asan
+Test project /tmp/rh7asan
+    Start 1: rh_core_tests
+1/8 Test #1: rh_core_tests ....................   Passed    0.01 sec
+    Start 2: rh_phase02_tests
+2/8 Test #2: rh_phase02_tests .................   Passed    0.01 sec
+    Start 3: rh_phase03_tests
+3/8 Test #3: rh_phase03_tests .................   Passed    0.09 sec
+    Start 4: rh_phase04_tests
+4/8 Test #4: rh_phase04_tests .................   Passed    0.01 sec
+    Start 5: rh_phase05_tests
+5/8 Test #5: rh_phase05_tests .................   Passed    0.12 sec
+    Start 6: rh_phase06_tests
+6/8 Test #6: rh_phase06_tests .................   Passed    0.21 sec
+    Start 7: rh_phase07_tests
+7/8 Test #7: rh_phase07_tests .................   Passed    0.06 sec
+    Start 8: rh_original_replay_fixtures
+8/8 Test #8: rh_original_replay_fixtures ......   Passed    0.13 sec
+
+100% tests passed, 0 tests failed out of 8
+
+Total Test time (real) =   0.64 sec
+Original demo fixture details (sanitized):
+demo01.rec: 1501 samples, exact round-trip, simulated score=169400, time=4659, hits=2
+demo02.rec: 1426 samples, exact round-trip, simulated score=246100, time=3056, hits=2

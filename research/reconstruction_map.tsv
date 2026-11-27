@@ -1,0 +1,223 @@
+address	proposed_symbol	file	scope	input_lines
+0x00401000	AppInfo::release	src/app_info.cpp	semantic	3190-3213
+0x004011B0	Camera::center_on	src/player.cpp	camera center offset interpolation	3301-3312
+0x004011F0	AppInfo::poll	src/app_info.cpp	semantic	3313-3368
+0x004012C0	Application::shutdown	src/app_main.cpp	orchestration only	3378-3399
+0x00401530	ProcessController::request	src/process.cpp	semantic	3495-3507
+0x004015B0	Application::initialize	src/app_main.cpp	orchestration only	3532-3606
+0x00401760	Application::frame	src/app_main.cpp	orchestration only	3607-3652
+0x00401870	SaveData::qualifies	src/persistence.cpp	strict comparison to last score	3667-3672
+0x00401890	save_transform	src/persistence.cpp	exact byte-stream recurrence	3673-3699
+0x00401900	decode_save	src/persistence.cpp	magic, versions 90-93, total size, decryption, checksum, relative offsets; bounds hardened	3700-3735
+0x00401A50	SaveData::reset	src/persistence.cpp	default options/statistics/high-score initialization	3783-3820
+0x00401AE0	SaveData::add_run	src/persistence.cpp	aggregate stage, timeouts, elapsed ticks, defeated	3821-3839
+0x00401B20	SaveData::insert	src/persistence.cpp	descending top-ten list, tie ordering and three-byte name	3840-3895
+0x00401C00	decode_save / read_bytes	src/persistence.cpp	disk decode and legacy prefix copies; validated boundaries	3896-3978
+0x00401DD0	encode_save / write_bytes	src/persistence.cpp	304-byte file; relative offsets, checksum and reversible transform; caller controls I/O	3979-4047
+0x00402020	SaveData constructor	src/persistence.cpp	default initialization; native layout	4048-4079
+0x004020D0	Application::on_close	src/app_main.cpp	side effects only	4080-4096
+0x00402110	Application::run	src/app_main.cpp	orchestration only	4103-4127
+0x004021D0	Application::on_window_message (F11 branch)	src/app_main.cpp	side effects only	4152-4162
+0x00402200	Application::on_window_message	src/app_main.cpp	semantic	4163-4203
+0x004022A0	read_screen_settings	src/app_main.cpp	configuration only; window creation delegated	4204-4272
+0x00402520	CProcError::draw	src/app_states.cpp	rendering delegated	4307-4359
+0x00402680	CProcFinal::update	src/app_states.cpp	phase sequencing	4389-4442
+0x00402760	CProcInit::update	src/app_states.cpp	phase sequencing and argument tables	4457-4553
+0x00402970	CProcMain::leave	src/app_states.cpp	resource teardown orchestration	4554-4578
+0x00402980	CProcMain::finish_frame	src/app_states.cpp	callback sequencing	4579-4591
+0x00402A10	CProcMain::draw	src/app_states.cpp	callback sequencing	4617-4625
+0x00402A80	CProcMain::enter	src/app_states.cpp	nested process configuration	4655-4673
+0x00402AC0	CProcMain::update	src/app_states.cpp	callback sequencing and bit gate	4674-4698
+0x00402B20	normalize_angle	src/player.cpp	angle wrapping; extreme/nonfinite guard	4699-4710
+0x00402B90	EntityType / EntityManager::spawn	include/rh/entities.hpp	base category/flags defaults; vtable represented as metadata	4724-4736
+0x00402BF0	aim_angle	src/combat.cpp	world target angle minus matrix parent; zero delta guard	4746-4763
+0x00402C40	turn_toward	src/combat.cpp	bounded wrapped angular change	4764-4781
+0x00402C90	EntityManager::expire	src/entities.cpp	replacement factory and delete flags; low word return omitted	4782-4811
+0x00402DA0	EntityManager::spawn	src/entities.cpp	dispatch, pool allocation, attachment, initializer, rollback; logging and derived initializers delegated	4852-4980
+0x00403080	EntityManager::clear_mask	src/entities.cpp	mask expansion and clear order; total-count return is port choice	4981-5006
+0x00403110	EntityManager::pool_count(1)	include/rh/entities.hpp	enemy core count	5007-5013
+0x00403120	EntityManager::pool_count(2)	include/rh/entities.hpp	enemy object count	5014-5020
+0x00403130	EntityManager::visit_mask	src/entities.cpp	virtual kill dispatch	5021-5027
+0x00403240	EntityManager::reset	src/entities.cpp	flags and clear-all	5064-5071
+0x00403280	EntityManager::kill_mask	src/entities.cpp	category mask and traversal; kill callback delegated	5072-5091
+0x004032D0	CollisionHooks::enemy_impact	src/collision.cpp	recovered continuation/stop, target contact and source expiry; target vtable slot inferred	5092-5104
+0x00403300	first_target_angle	src/player.cpp	ordered strict cone query; token exclusion	5105-5130
+0x004033A0	EntityManager::create_root	src/entities.cpp	root initial semantic state; original pointer words not reproduced	5131-5149
+0x00403410	initialize_entity_manager	src/app_states.cpp	allocation specifications and sequencing	5166-5230
+0x00403530	EntityManager::draw	src/entities.cpp	root draw gate	5231-5242
+0x00403550	CollisionHooks::friendly_list_impact	src/collision.cpp	recovered player category branch continues; other active target stops and source expires	5243-5260
+0x00403590	first_target_angle	src/player.cpp	first matching target angle; original target pointer return not retained	5261-5279
+0x004035F0	CollisionHooks::collision_pass	src/collision.cpp	original binary verifies flags & 5 skip, active bit, allegiance selects 004032D0 vs 00403550	original PE (not exported)
+0x00403640	EntityManager::update / CollisionHooks::collision_pass	src/entities.cpp; src/collision.cpp	frame ordering and callback routing; missing bodies now verified from original PE	5280-5316
+0x004036C0	PlayerController::release_capture	src/player.cpp	enemy state 7 to 8	5317-5324
+0x004036E0	PlayerController::update	src/player.cpp	inlined vector addition	5325-5339
+0x00403710	PlayerController::update	src/player.cpp	inlined vector scaling	5340-5354
+0x00403740	PlayerController::update / HitList::append	src/player.cpp	player hit registration; existing HitList stores computed squared radius	5355-5373
+0x00403790	entity_types / layout32::Player	include/rh/entities.hpp	constructor metadata and category; derived callback offset research-only	5374-5384
+0x00403810	PlayerController::snapshot	src/player.cpp	position/velocity snapshot	5410-5419
+0x00403840	PlayerController::enable	src/player.cpp	sets enable flag	5420-5425
+0x00403850	PlayerController::projectile_contact	src/player.cpp	reflection or player/projectile hit; remaining projectile kill delegated	5426-5457
+0x004038F0	Camera::follow	src/player.cpp	world position clamp and 0.05 smoothing	5458-5500
+0x004039D0	PlayerController::start_capture	src/player.cpp	projectile selection flags and token	5501-5522
+0x00403A60	PlayerController::start_capture	src/player.cpp	enemy state 6 to 7, strict radius	5523-5540
+0x00403AD0	PlayerController::release_capture	src/player.cpp	captured projectile iteration	5541-5548
+0x00403AF0	CollisionHooks::boost_pass	src/collision.cpp	original binary verifies formation-parent lock, state <5, current boost speed and world angle	original PE (not exported)
+0x00403B30	PlayerController::draw	src/player.cpp	sprite descriptors; render packet and camera offset delegated	5549-5596
+0x00403C60	PlayerController::clamp_to_arena	src/player.cpp	circular boundary; invalid geometry guard	5597-5623
+0x00403CE0	PlayerController::initialize	src/player.cpp	position/velocity and state initialization; +164 initialized for native safety	5624-5655
+0x00403D60	PlayerController::release_capture	src/player.cpp	capture clear, cancel/release token, affected pool visits	5656-5676
+0x00403DD0	PlayerController::collision_pass	src/player.cpp	radius query and flag gate; missing callback delegated	5677-5693
+0x00403E00	PlayerController::kill	src/player.cpp	hit callback, invisibility, effect spawn and capture cancel	5694-5736
+0x00403F00	PlayerController::disable	src/player.cpp	enable flag clear and capture cancel	5737-5756
+0x00403F70	PlayerController::start_capture	src/player.cpp	serial, cooldown, spawn, selection, sound	5757-5783
+0x00404050	PlayerController::update	src/player.cpp	movement, boost, capture, camera and hit registration; boost <=0 verified from PE	5784-5940
+0x00404450	CollisionSettings::enemy_base_score	include/rh/collision.hpp	original vtable 00441680 +44 -> MOV EAX,100; RET	5941-5946
+0x00404460	entity_types / layout32::EnemyObject	include/rh/entities.hpp	constructor category and vtable metadata	5947-5955
+0x00404490	EnemyController::draw_object	src/combat.cpp	sprite descriptor; renderer delegated	5963-6007
+0x00404580	EnemyController::update_object	src/combat.cpp	target angle helper; inferred x87 return flow	6008-6016
+0x004045B0	compose	src/entities.cpp	affine formula	6017-6043
+0x00404660	rotate	src/entities.cpp	rotation composition	6044-6071
+0x004046D0	scale	src/entities.cpp	axis scaling	6072-6082
+0x004047B0	entity_types / layout32::EnemyCore	include/rh/entities.hpp	constructor category and vtable metadata	6096-6105
+0x00404810	EnemyController::arrange	src/combat.cpp	one/two/ring layouts; child count, radius and angular speed	6122-6191
+0x00404940	EnemyController::fire_command	src/combat.cpp	child firing timers and core flash	6192-6205
+0x00404980	EnemyController::draw_core	src/combat.cpp	indicator descriptor, clipping and scale; geometry/flash target missing	6206-6293
+0x00404B50	EnemyController::initialize_core	src/combat.cpp	child allocation, count, initial timers, RNG and sound; typed init adapter	6294-6331
+0x00404C50	EnemyController::attach	src/combat.cpp	parent transfer and local transform; reset formation state	6332-6375
+0x00404D40	EnemyController::update_formation	src/combat.cpp	mode selection, aiming, spin and periodic fire	6376-6463
+0x00404F40	EnemyController::update_core	src/combat.cpp	initial delay, bounds-clipped indicator, empty event; flash interpolation missing	6464-6556
+0x00405140	EnemyController::move_bounce	src/combat.cpp	normalization inline; zero case guarded	6557-6576
+0x00405190	entity_types / layout32::EnemyObject	include/rh/entities.hpp	base category and chara flag; field172 research-only	6577-6588
+0x004051F0	EnemyController::initialize_object	src/combat.cpp	spawn animation, default color/timer, replacement effect	6598-6610
+0x00405230	EnemyController::finish_object	src/combat.cpp	nearest core selection; radius+128 and tie behavior	6611-6627
+0x004052B0	EnemyController::finish_object	src/combat.cpp	reuse nearby core or spawn; mode 4 on exhaustion	6628-6664
+0x00405350	EnemyController::fire	src/combat.cpp	minimum player distance, muzzle offset and shot/sound	6665-6694
+0x00405430	EnemyController::draw_object	src/combat.cpp	state 6 overlay sprite descriptor	6695-6722
+0x004054E0	EnemyController::arrange / fire_command	src/combat.cpp	typed equivalents of child messages 0 through 3	6723-6766
+0x00405590	EnemyController::defeat / CollisionHooks::defeat	src/combat.cpp; src/collision.cpp	score award, sound selected by source clock ticks, count and expiry; full scene counters pending	6767-6800
+0x00405640	EnemyController::finish_object	src/combat.cpp	pending reattach bit and flag clear	6801-6814
+0x00405660	EnemyController::move_bounce	src/combat.cpp	integrate, arena clamp, vector reflection	6815-6863
+0x00405780	EnemyController::launch	src/combat.cpp	detach into root, capped velocity, state 6 and sound	6864-6899
+0x00405870	EnemyController::update_object	src/combat.cpp	enemy state logic; braking condition strictly <0 confirmed from PE; other branches remain partial	6900-7108
+0x00405D50	entity_types / layout32::Projectile	include/rh/entities.hpp	constructor category; field172 research-only	7109-7119
+0x00405DC0	ProjectileController::initialize	src/combat.cpp	450 speed, angle, trail alpha/count/head	7137-7152
+0x00405E20	ProjectileController::kill	src/combat.cpp	clear active bit, expire immediately only if no trail	7153-7164
+0x00405E40	ProjectileController::build_trail	src/combat.cpp	ring strip, texture half, alpha and UV progression; renderer delegated	7165-7263
+0x00406050	PlayerController::projectile_contact	src/player.cpp	projectile reflected-state transition only, not full projectile class	7264-7281
+0x004060B0	PlayerController::release_capture	src/player.cpp	projectile release-state transition only, not full projectile class	7282-7299
+0x00406110	ProjectileController::update	src/combat.cpp	attraction, acceleration, movement, boundary, 30 samples and fade	7300-7419
+0x00406410	pack_effect_rgba	src/effects.cpp	clamp and truncate RGBA to ARGB	7420-7481
+0x00406550	entity_types[4]	include/rh/entities.hpp	effect variant 4000 constructor metadata	7489-7500
+0x00406570	EffectController::initialize (4000)	src/effects.cpp	age and RGBA initialization	7501-7511
+0x004065A0	EffectController::describe (4000)	src/effects.cpp	two command vertices and packed color; renderer delegated	7512-7563
+0x004066D0	EffectController::update (4000)	src/effects.cpp	0.6s lifetime and literal contradictory blue-fade branch	7564-7601
+0x004067A0	entity_types[6]	include/rh/entities.hpp	effect variant 4002 constructor metadata	7602-7613
+0x004067C0	EffectController::initialize (4002)	src/effects.cpp	phase, packed color and random angle	7614-7626
+0x00406810	EffectController::describe (4002)	src/effects.cpp	two four-vertex loops, radii 18/24, angles and pass	7627-7698
+0x004069D0	EffectController::update (4002)	src/effects.cpp	phase, fade, expansion and rotation; expiry >3 verified from PE	7699-7731
+0x00406A70	EffectController::initialize (4003)	src/effects.cpp	phase 0.1 and expansion 0	7732-7739
+0x00406A90	entity_types[7]	include/rh/entities.hpp	effect variant 4003 constructor metadata	7740-7751
+0x00406AB0	EffectController::describe (4003)	src/effects.cpp	13 vertices, ring radius, texture coordinate parameter, pass	7752-7817
+0x00406C40	EffectController::update (4003)	src/effects.cpp	two-phase expansion, expiry and RNG angle	7818-7844
+0x00406CF0	EffectController::initialize (4001)	src/effects.cpp	score text, offsets, 1.5s timer, clamp flag	7845-7884
+0x00406DC0	entity_types[5]	include/rh/entities.hpp	effect variant 4001 constructor metadata	7885-7896
+0x00406E10	EffectController::describe (4001)	src/effects.cpp	font color, fade and text descriptor	7907-7947
+0x00406EF0	EffectController::update (4001)	src/effects.cpp	lifetime, edge projection and screen-coordinate truncation	7948-8010
+0x00407040	MouseInput::reset	src/player.cpp	input state reset; OS polling flush delegated	8011-8039
+0x004070A0	MouseInput::poll	src/player.cpp	button masks, repeat counters, relative and absolute coordinates; OS calls delegated	8040-8118
+0x00407220	MouseInput::release	src/player.cpp	capture state only; platform side effects delegated	8119-8137
+0x00407280	MouseInput::capture	src/player.cpp	capture center supplied by adapter; platform side effects delegated	8138-8175
+0x004073B0	App::draw_title_scores	src/sdl_frontend.cpp	high-score format and incremental reveal; partial animation	8176-8244
+0x00407520	Frontend::pattern	src/sdl_frontend.cpp	anchored untransformed atlas rendering; semantic SDL adapter	8259-8294
+0x004076E0	TitleMenu::configure	src/session.cpp	stage unlock every ten, max 50; no title asset or animation port	8350-8454
+0x00407930	TitleMenu::choose / idle	src/session.cpp	button actions and 16-second idle demo; title animation not ported	8455-8728
+0x00407EF0	TitleMenu / App::draw	src/session.cpp; src/sdl_frontend.cpp	stage selection plus steady-state menu placement; intro transitions pending	8729-8862
+0x004082F0	WaveController::complete	src/session.cpp	no unspawned enemies and enemy pool empty	8914-8919
+0x00408310	WaveController::spawn / StagePlan::formation_size	src/session.cpp	spawn quantity, random angle, radius and orientation; native callback identity	8920-8972
+0x00408450	WaveController::update	src/session.cpp	one-second refill interval and vacant slot search	8973-9005
+0x004084C0	WaveController::begin / StagePlan::for_stage	src/session.cpp	stage enemy total and slot limit, angular sectors and initial spawn	9006-9058
+0x00408650	decode_replay / GameSession::begin_stage	src/persistence.cpp; src/session.cpp	52-byte offset, frame limit, srand and playback mode	9100-9116
+0x00408690	GameSession::begin_stage / ReplayHeader	src/persistence.cpp; src/session.cpp	stage capture, seed and header fields; safe capacity	9117-9146
+0x00408750	encode_replay	src/persistence.cpp	52-byte header, six-byte frame count and payload	9147-9190
+0x00408860	decode_replay	src/persistence.cpp	version 91-93, header size, length, count; validates real demos	9191-9251
+0x004089A0	GameInputRouter::poll	src/player.cpp	live, record, playback, disable; six-byte signed relative sample	9252-9328
+0x00408B90	GameSession::step	src/session.cpp	stage increment, calculated bonus and pending +2400 ticks	9370-9385
+0x00408BB0	GameSession::on_hit	src/session.cpp	600-tick penalty and hit counter; HUD penalty flash not ported	9386-9399
+0x00408DF0	GameSession::start	src/session.cpp	initial stage and 7200-tick timer; resources delegated	9449-9489
+0x00408E80	GameSession::start	src/session.cpp	player and replay snapshot, camera setup, entity reset	9490-9535
+0x00408FA0	GameSession::update_overlay	src/session.cpp	enable player, set collision flags when ready message finishes	9536-9543
+0x00408FC0	GameSession::stop_combat / complete_stage_recording	src/session.cpp	disable control and collision, finalize replay in memory	9544-9564
+0x00409020	GameSession::step	src/session.cpp	advance elapsed, refill, stage clear before timer expiration	9565-9597
+0x00409090	GameSession::begin_stage	src/session.cpp	seed replay, set stage totals and initial timer, reset combo, disable collision	9598-9624
+0x00409270	name_key_bounds / name_key_hit	include/rh/presentation.hpp	name grid descriptor geometry; semantic UI	9631-9701
+0x00409390	GameSession::submit_name	src/session.cpp	three-character validation from original character table; button UI delegated	9702-9745
+0x00409430	App::step / draw_name	src/sdl_frontend.cpp	mouse name entry and buttons; animation approximate	9746-9772
+0x004094F0	GameSession::update_overlay	src/session.cpp	message height growth; ready/clear/over semantic heights	9801-9813
+0x00409520	GameSession::update_overlay	src/session.cpp	message height decay; semantic equivalent	9814-9826
+0x00409760	GameSession::update_overlay (ready)	src/session.cpp	stage/ready/go waits and scroll; native frame timing may differ	9911-9976
+0x004098A0	Frontend::hud	src/sdl_frontend.cpp	ready/GO overlay text and clipping; partial	9977-10000
+0x00409940	GameSession::update_overlay (clear)	src/session.cpp	clear wait, source jumps over unreachable award branch	10001-10059
+0x00409A80	GameSession::on_hit / HudMotion::hit	src/session.cpp; include/rh/scene.hpp	hit penalty timer reset	10079-10101
+0x00409AC0	HudMotion::penalty_visible	include/rh/scene.hpp	128 tick duration and blink bit	10102-10112
+0x00409B10	GameSession::update_overlay / submit_name	src/session.cpp	game over, high-score qualification and name entry; original button animation delegated	10113-10214
+0x00409E50	HudMotion::update / GameSession::update_overlay	src/scene.cpp; src/session.cpp	enemy marker timing, overlay state; rendering partial	10309-10374
+0x00409F40	Frontend::hud	src/sdl_frontend.cpp	score, time and enemy marks; animation approximate	10375-10486
+0x0040A1A0	ComboTracker::reset	include/rh/collision.hpp	two four-entry tables and cursors reset	10487-10495
+0x0040A1C0	ComboTracker::next_exponent	src/collision.cpp	zero token, bank select, masked token, FIFO and count	10496-10532
+0x0040A260	stage_bonus	src/session.cpp	1000 * (3*enemy count - elapsed seconds), clamp 0..50000	10533-10547
+0x0040A2B0	ScoreLedger::award / CollisionHooks::defeat	src/collision.cpp	token multiplier and combo; enemy base 100 verified; optional popup and session ledger	10548-10585
+0x0040A370	BackgroundMotion::reset	src/scene.cpp	direction and UV initialization; six original RNG calls	10594-10621
+0x0040A410	BackgroundMotion::update	src/scene.cpp	scroll, hit flash, shared RNG, shake; x87 rounding unverified	10622-10709
+0x0040A630	Frontend::begin / BackgroundMotion::tint	src/sdl_frontend.cpp; src/scene.cpp	tiled layers, flash and shake; SDL blending approximation	10710-10918
+0x0040AC70	App::draw	src/sdl_frontend.cpp	pause overlay and native geometry; approximate blend	10970-11034
+0x0040AE70	pause_bounds / GameSession::start	include/rh/presentation.hpp; src/session.cpp	partial: pause layout, session setup	11035-11080
+0x0040AFA0	GameSession::pause	src/session.cpp	semantic pause/continue only; original pause transition animation not ported	11081-11148
+0x0040B150	GameSession::finish / end_run	src/session.cpp	run statistics and cleanup; caller persists save file	11162-11187
+0x0040B1C0	GameSession::step	src/session.cpp	time adjustments, session phase control and replay polling; native ordering approximate	11188-11341
+0x0040B2E0	startup_menus	include/rh/app_states.hpp	configuration arguments; object storage delegated	11342-11352
+0x0040B310	modulate_argb	include/rh/presentation.hpp	channel multiplication	11353-11364
+0x0040B3B0	button_color / Frontend::atlas_button	include/rh/presentation.hpp; src/sdl_frontend.cpp	state colors; renderer adaptation	11380-11401
+0x0040B530	Frontend::atlas_button	src/sdl_frontend.cpp	state color and centered labels; partial	11434-11462
+0x0040B630	SoundBank::release	src/app_states.cpp	resource release order	11482-11521
+0x0040B6A0	apply_options	src/app_states.cpp	group volume call sequence	11522-11537
+0x0040B770	SoundBank::poll	src/app_states.cpp	async state and asset names	11558-11629
+0x0040B880	Options	include/rh/app_states.hpp	default field values only	11636-11651
+0x0040B910	apply_options	src/app_states.cpp	normalization and flag effects	11685-11759
+0x0040BB00	GameSession::apply_live_options	src/session.cpp	replay invalidation on option change; semantic port	11801-11826
+0x0040BB70	App::option_change	src/sdl_frontend.cpp	option selection and value changes; keyboard adapter	11827-11941
+0x0040BE30	App::draw options	src/sdl_frontend.cpp	option headings and numeric labels; partial	11942-11991
+0x0040BF20	option_controls	include/rh/presentation.hpp	group/control placement; original binary descriptors	11992-12074
+0x0040C130	App::draw options	src/sdl_frontend.cpp	options screen exit and title placement; partial	12119-12151
+0x0040C620	choose_demo	src/persistence.cpp	random start and wrapped search; full demo screen lifecycle not ported	12354-12455
+0x0040D340	list_replays	src/persistence.cpp	bounded .rec enumeration and label sanitation; portable native filename	13215-13282
+0x0040D4D0	stage_replay_name	src/persistence.cpp	stage-number filename, caller supplies rec directory	13290-13295
+0x0040D500	HitList::configure	src/entities.cpp	capacity and count; original entry stride documented	13302-13315
+0x0040D550	HitList::query_point	src/entities.cpp	ordered point query, inclusive radius and early stop	13316-13352
+0x0040D5F0	HitList::query_radius	src/entities.cpp	ordered query radius, inclusive and early stop	13353-13396
+0x0040ECA0	logical_cursor	src/player.cpp	client to logical coordinate math; OS conversion delegated	14864-14886
+0x0040FA30	FrameClock::advance	src/frame_clock.cpp	counter logic only	15550-15584
+0x0040FCA0	FrameClock::reset	src/frame_clock.cpp	counter logic only	15680-15730
+0x0040FEE0	ProcessController::shutdown	src/process.cpp	semantic	15831-15842
+0x0040FF00	ProcessController::finish_frame	src/process.cpp	callback only	15843-15848
+0x0040FF10	ProcessController::configure	src/process.cpp	semantic	15849-15861
+0x0040FF40	ProcessController::transition	src/process.cpp	semantic	15862-15888
+0x0040FFA0	ProcessController::update	src/process.cpp	semantic	15889-15905
+0x0040FFD0	ProcessController::draw	src/process.cpp	callback only	15906-15915
+0x00410750	text_width	include/rh/presentation.hpp	fixed width line measurement; partial	16307-16360
+0x004107E0	Frontend::text	src/sdl_frontend.cpp	glyph selection and advance; SDL sampling; partial	16361-16523
+0x004124B0	EntityManager::reparent / detach	src/entities.cpp	sibling and parent links; cycle guard added	17967-18010
+0x00412530	EntityManager::update_node	src/entities.cpp	update and ancestor selection; virtual callbacks delegated	18011-18047
+0x00412590	EntityManager::draw_node	src/entities.cpp	draw traversal and flags	18048-18072
+0x004125C0	EntityManager::finish_node	src/entities.cpp	deferred cleanup traversal; original destructor body missing	18073-18097
+0x00412600	EntityManager::visit_mask	src/entities.cpp	always-continue specialization for kill-mask only	18098-18131
+0x00412660	Entity defaults / layout32::MatrixNode	include/rh/entities.hpp	common initialization fields; native layout differs	18132-18162
+0x004126D0	Entity::refresh_transform	src/entities.cpp	dirty flags and local/world matrix calculations	18163-18236
+0x00412860	EntityPool::configure	src/entities.cpp	configured fixed pools; native allocation, not original stride	18237-18267
+0x004128E0	EntityPool::acquire	src/entities.cpp	configured pool FIFO and active append; heap fallback omitted	18268-18307
+0x00412950	EntityPool::release	src/entities.cpp	configured pool unlink and FIFO recycle	18308-18347
+0x004129D0	EntityManager::for_each_pool	src/entities.cpp	ordered iteration and early stop; semantic return	18348-18365
+0x00412A10	EntityManager::clear_mask	src/entities.cpp	repeated active-head destruction; destructor semantics provisional	18366-18381
+0x00412A40	EntityManager::destroy_pool	src/entities.cpp	destroy active objects and backing storage	18382-18398
+0x00412DB0	rh::atlas	include/rh/atlas.hpp	exact 18 PE records before UV conversion, normalized at draw time	18617-18658
+0x00412E80	Frontend::sprite	src/sdl_frontend.cpp	affine-transformed atlas corners and normalized UVs; SDL triangles, depth ignored	18659-18716
+0x004131D0	title_hit / option_hit	include/rh/presentation.hpp	atlas-based button hit geometry; partial flags	18815-18871

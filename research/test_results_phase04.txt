@@ -1,0 +1,94 @@
+Phase 4 Release configuration and build
+-- The CXX compiler identification is GNU 14.2.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done (0.2s)
+-- Generating done (0.0s)
+-- Build files have been written to: /tmp/rh04-release
+[ 18%] Building CXX object CMakeFiles/rh_core.dir/src/app_info.cpp.o
+[ 18%] Building CXX object CMakeFiles/rh_core.dir/src/app_main.cpp.o
+[ 18%] Building CXX object CMakeFiles/rh_core.dir/src/process.cpp.o
+[ 25%] Building CXX object CMakeFiles/rh_core.dir/src/frame_clock.cpp.o
+[ 31%] Building CXX object CMakeFiles/rh_core.dir/src/app_states.cpp.o
+[ 37%] Building CXX object CMakeFiles/rh_core.dir/src/entities.cpp.o
+[ 43%] Building CXX object CMakeFiles/rh_core.dir/src/player.cpp.o
+[ 50%] Linking CXX static library librh_core.a
+[ 50%] Built target rh_core
+[ 56%] Building CXX object CMakeFiles/rh_phase02_tests.dir/tests/test_states.cpp.o
+[ 62%] Building CXX object CMakeFiles/rh_phase03_tests.dir/tests/test_entities.cpp.o
+[ 68%] Building CXX object CMakeFiles/rh_phase04_tests.dir/tests/test_player.cpp.o
+[ 75%] Building CXX object CMakeFiles/rh_tests.dir/tests/test_main.cpp.o
+[ 81%] Linking CXX executable rh_phase04_tests
+[ 81%] Built target rh_phase04_tests
+[ 87%] Linking CXX executable rh_phase03_tests
+[ 87%] Built target rh_phase03_tests
+[ 93%] Linking CXX executable rh_phase02_tests
+[100%] Linking CXX executable rh_tests
+[100%] Built target rh_tests
+[100%] Built target rh_phase02_tests
+Internal ctest changing into directory: /tmp/rh04-release
+Test project /tmp/rh04-release
+    Start 1: rh_core_tests
+1/4 Test #1: rh_core_tests ....................   Passed    0.00 sec
+    Start 2: rh_phase02_tests
+2/4 Test #2: rh_phase02_tests .................   Passed    0.00 sec
+    Start 3: rh_phase03_tests
+3/4 Test #3: rh_phase03_tests .................   Passed    0.00 sec
+    Start 4: rh_phase04_tests
+4/4 Test #4: rh_phase04_tests .................   Passed    0.00 sec
+
+100% tests passed, 0 tests failed out of 4
+
+Total Test time (real) =   0.01 sec
+
+Phase 4 ASan/UBSan configuration and build
+-- The CXX compiler identification is Clang 17.0.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/local/swift/usr/bin/clang++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done (0.6s)
+-- Generating done (0.0s)
+-- Build files have been written to: /tmp/rh04-san
+[ 12%] Building CXX object CMakeFiles/rh_core.dir/src/app_main.cpp.o
+[ 12%] Building CXX object CMakeFiles/rh_core.dir/src/process.cpp.o
+[ 18%] Building CXX object CMakeFiles/rh_core.dir/src/app_info.cpp.o
+[ 25%] Building CXX object CMakeFiles/rh_core.dir/src/frame_clock.cpp.o
+[ 31%] Building CXX object CMakeFiles/rh_core.dir/src/app_states.cpp.o
+[ 37%] Building CXX object CMakeFiles/rh_core.dir/src/entities.cpp.o
+[ 43%] Building CXX object CMakeFiles/rh_core.dir/src/player.cpp.o
+[ 50%] Linking CXX static library librh_core.a
+[ 50%] Built target rh_core
+[ 56%] Building CXX object CMakeFiles/rh_phase02_tests.dir/tests/test_states.cpp.o
+[ 62%] Building CXX object CMakeFiles/rh_phase03_tests.dir/tests/test_entities.cpp.o
+[ 68%] Building CXX object CMakeFiles/rh_tests.dir/tests/test_main.cpp.o
+[ 75%] Building CXX object CMakeFiles/rh_phase04_tests.dir/tests/test_player.cpp.o
+[ 81%] Linking CXX executable rh_phase02_tests
+[ 87%] Linking CXX executable rh_phase04_tests
+[ 93%] Linking CXX executable rh_tests
+[ 93%] Built target rh_phase02_tests
+[ 93%] Built target rh_phase04_tests
+[ 93%] Built target rh_tests
+[100%] Linking CXX executable rh_phase03_tests
+[100%] Built target rh_phase03_tests
+Internal ctest changing into directory: /tmp/rh04-san
+Test project /tmp/rh04-san
+    Start 1: rh_core_tests
+1/4 Test #1: rh_core_tests ....................   Passed    0.01 sec
+    Start 2: rh_phase02_tests
+2/4 Test #2: rh_phase02_tests .................   Passed    0.01 sec
+    Start 3: rh_phase03_tests
+3/4 Test #3: rh_phase03_tests .................   Passed    0.09 sec
+    Start 4: rh_phase04_tests
+4/4 Test #4: rh_phase04_tests .................   Passed    0.01 sec
+
+100% tests passed, 0 tests failed out of 4
+
+Total Test time (real) =   0.12 sec
+
+Phase 4 direct test output
+Phase 4: 10 test groups passed

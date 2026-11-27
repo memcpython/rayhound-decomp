@@ -1,0 +1,5 @@
+PASS process transitions and callbacks
+PASS screen settings
+PASS asset initialization and cleanup
+PASS frame clock and integer wraparound
+PASS application lifecycle and frame order

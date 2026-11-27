@@ -1,0 +1,62 @@
+# Entity pools, factory, object graph and transforms
+
+> Historical subsystem investigation. Descriptions of missing components, test counts and available evidence refer to the implementation at the time of this investigation. Later findings are documented in the other research files.
+
+## Scope and evidence
+
+Source: the supplied Hex-Rays RAY-HOUND v0.93 export (the SHA-256 and exact function locations are in function_index.json). The reconstructed C++17 entity manager is **semantic**, not a byte-compatible executable or a completed game. Original addresses identify pseudocode functions; reconstructed method names are provisional. The full executable, IDB, vtables and base destructor body are unavailable. No actual player, enemy or projectile update functions are implemented here.
+
+## Factory dispatch: 00402DA0
+
+The factory checks the exact 16-bit type ID, not only its high nibble. It selects a pool, allocates a slot, calls a constructor, writes position at +60/+64, ID at +152, angle at +92 and flags |= 0x80 at +12. It attaches to the explicit parent, or the global root at 45DDB0 when no parent is supplied. Then it calls the virtual initializer (+28) with the final argument. Negative status invokes the deleting destructor (+4, argument 1) and returns null. Unknown ID and allocation exhaustion both return null; the original logs a failure. The reconstructed API signals failure with null, without replicating the log backend. Argument 6 is an opaque uintptr_t so future gameplay code can pass either a pointer to a spawn-parameter record or an integer.
+
+| ID | Name evidence | Pool index | Original allocation | Constructor | Vtable address | Category after constructor |
+|---|---|---:|---:|---|---|---|
+| 1000 | CChPlayer | 0 | 204 | 403790 | 441634 | 00030001 |
+| 2000 | CEmCore | 1 | 212 | 4047B0 | 4416C0 | 00090001 |
+| 2001 | CEmObj | 2 | 216 | 404460 via 405190 | 441680 | 00110001 |
+| 3000 | CChShot | 3 | 656 | 405D50 | 441798 | 00050001 |
+| 4000 | CEffBase variant | 4 | 220 | 406550 | 44180C | 00210001 |
+| 4001 | CEffBase variant | 4 | 220 | 406DC0 | 4418E4 | 00210001 |
+| 4002 | CEffBase variant | 4 | 220 | 4067A0 | 441848 | 00210001 |
+| 4003 | CEffBase variant | 4 | 220 | 406A90 | 441890 | 00210001 |
+
+Base constructor 00412660 sets flags to 0x41 and category to 1, zeroes the local/world position and angles, initializes two pairs of scale-like fields to 1, and clears tree links. 00402B90 adds category 0x10000, zeroes chara flags and replacement ID. The enemy object constructor adds chara flag 2; player adds a null callback field at +196; enemy object and projectile clear +172. Those last three derived fields are recorded in layout32 but not used by the semantic gameplay implementation. The factory adds 0x80, leaving newly constructed objects at flags 0xC1 before their initializer. The root constructor 004033A0 instead sets flags 1, category 0, and clears tree links. Root allocation is 60 bytes. The base transform fields extend through +147; the character prefix extends through +155. These prefix lengths are inferred from field accesses, not separately proven original class sizeof values. Derived effect class names are not available, so numeric IDs identify their variants.
+
+## Pool allocator
+
+00412860 creates a contiguous original allocation of count * stride and links free slots through +4, with head +20 and tail +24 of the pool manager. 004128E0 consumes the free-list head and appends the slot to an active doubly linked list in allocation order; active count is an unsigned 16-bit counter at +2. 00412950 removes it from the active list, appends it to the free-list tail and decrements active count. Thus recycle order is FIFO, not LIFO. 004129D0 visits active objects in order, stopping when callback returns zero. 00412A10 repeatedly destroys the active head; 00412A40 also releases the backing allocation. The original generic pool helper also has a heap fallback when there is no backing allocation. The reconstructed allocator implements configured, fixed-capacity game pools only; root allocation uses a separate native object. It does not expose a generic heap-fallback allocator or reproduce original address layout.
+
+Five configured capacities are 1, 16, 128, 256, 512 = 913 entities. Original backing bytes = 311820 (excluding root and hit lists); the native Entity size differs, so this is not the native allocation size. Each native pool is preallocated; acquire/release perform no further dynamic allocation. An extra generation counter is a debugging aid, not original state; raw pointers are invalid after release and can be reused by subsequent spawns. Keep entity ID immutable after creation. Pool release refuses an object still attached to a parent or with live children. No reconfiguration of a live pool.
+
+00403080 masks with 0x3F0000; any bit 0x10000 selects all five pools. Clear order: player (0x20000), projectile (0x40000), effects (0x200000), then both enemy pools when either 0x80000 or 0x100000 is selected. Zero mask does nothing. 00403240 sets manager flags 7 and clears all pools. The return value of the original clear helper is not consistently defined (last pool's result or uninitialized when no bits selected); the port deliberately returns the total number removed, including children. 00403110/00403120 are enemy active counts. 00403280 is distinct: it expands either enemy bit to both, then traverses the root and calls the virtual +36 death/kill handler for matching category bits. This is not immediate pool release; the actual type-specific death code remains delegated.
+
+## Object tree and lifetime
+
+004124B0 detaches a node from its previous parent, fixes both sibling links and parent's first/last links, then appends to the new parent's tail. The port also rejects cycles and foreign nodes (safety checks not present in the decompilation). Original pool links at +4/+8 are separate from tree links at +24/+28/+32/+36/+40. 00412530 calls update (+8) if bit 0x10 not set, marks 0x10, passes through the current transform ancestor unless category & 3 is nonzero (then uses the node itself), visits children that do not have flags 0x25, and sets 0x20. The recursive call in the export lost a register argument, so the intended child receiver is inferred from the loop. 00412590 calls draw (+12), skipping children with flags 0x49. 004125C0 calls the deleting destructor immediately for flags & 2; otherwise invokes finish (+16), applies flags &= 0xFFFFFF4E and walks children. Newly spawned nodes are skipped by the update/draw gates until cleanup removes bit 0. Dirty transform bit 0x40 remains until transform refresh; draw also skips it.
+
+00403640 increments the update tick and traverses the explicitly tracked player first, then root, when manager bit 1 is enabled. Both traversals gate on 0x25; the 0x10/0x20 bits prevent double update of player and descendants. Bit 4 enables later collision processing; this calls an explicit collision hook because callback 004035F0 and some other bodies are missing. 00403530 gates draw on manager bit 2 and root flags 0x49. The player global at 45DDB4 is set explicitly by game initialization (00408E80, see actual reference at lines 9524-9527), not automatically by factory. `set_player` follows this distinction.
+
+**Unverified original destructor:** 00403800 resets the vtable then calls a routine misidentified as `std::ios_base::~ios_base`. That body is not present in the export. For native safety the port chooses recursive children-first cleanup, followed by the type-specific destroy hook, detachment, and pool recycle. This can change original destruction order, child survival, and effects attached to dying entities. Cross-pool children can be removed along with a selected parent. 00402C90 optionally spawns the replacement ID from local position/angle with the dying entity as parent when chara bit 1 is set, otherwise world position/angle and root parent. It then clears chara bit 2 and sets node flag 2. Creation behavior is implemented, but attached-effect survival is not verified. The low 16-bit return of the original helper is not reproduced as a meaningful value. The original logs and error codes are not fully reconstructed.
+
+Callbacks must be nonthrowing and may not immediately destroy or reparent nodes while traversal is in progress. Initialization/update may spawn or mark deferred deletion; destroy callbacks must not mutate entity structure. This is a conservative API contract, not an asserted original limitation. Hooks must outlive the manager. Call shutdown explicitly before destroying dependent engine resources. Native pool memory does not contain real original vtable pointers. `entity_layout32.hpp` contains separate research-only layouts with static assertions; use them to identify offsets, not to cast an executable memory region to native objects. Derived fields with incomplete evidence remain byte arrays.
+
+## Matrix operations
+
+004045B0 affine matrix composition, 00404660 rotation, 004046D0 scale, 004126D0 refresh. The port keeps original field order and formulas. Refresh uses local scale and rotation, adds local position, then composes with the transform ancestor if the node or parent is dirty. World position equals world translation; with a parent, endpoint is the transformed (1,1) and world angle is the sum. Without parent, endpoint copies local scale, not translation plus scale. This unusual branch is intentionally retained. The precise update callbacks are not all known, so a derived gameplay hook explicitly calls refresh_transform rather than assuming every node automatically updates its matrix. Portable float operations are not asserted bit-identical to original x87 extended precision.
+
+## Hit lists (foundation only)
+
+0040D500 allocates 20 bytes per entry, with capacities 17 and 128 from 00403410. The inferred entry is x/y, a float at +8 (radius-like), squared radius at +12, owner pointer at +16. Query code 0040D550 compares squared displacement to entry +12; 0040D5F0 uses the *query* radius squared instead (does not add the entry radius). Both use inclusive <= and return whether any entry matched, even when the visitor stops iteration. Implemented as ordered fixed-capacity HitList storage and queries. The append capacity guard is a portable safety choice; actual producers and the collision interaction callbacks are future work. Hit entry pointers are frame-local: reset counts after finish, and do not mutate the list from a query visitor. No real collision response, laser behavior, or hit registration gameplay is implemented.
+
+## Integration
+
+`EntityMainServices` derives from the existing `MainServices` interface, implementing pools, root, hit-list storage, and frame traversal. It deliberately leaves `link_hit_lists`, `update_scene_transform`, and `draw_scene_overlay` abstract. Actual gameplay behavior is supplied via `EntityHooks`; no production mock or fabricated game loop. `EntityManager::initialize()` is an optional standalone setup for tests/headless experimentation and rolls back on allocation failure, unlike the original sequence that relies on later cleanup. The main state bridge preserves the application-state call order. No SDL3 work yet.
+
+## Validation
+
+Ten entity-system test groups: allocator FIFO and active ordering, all eight IDs and shared effect-pool exhaustion, failed initialization including nested creation, reparent and recursive clear, traversal/masks/deferred deletion, replacement creation, affine transform calculations, hit-list query boundaries/early stop, bridge integration, early-stop active iteration, and a full 913-object capacity stress case (the factory/failed initialization tests form one group; full group count is ten). All three CTest executables pass in Release and Clang AddressSanitizer + UndefinedBehaviorSanitizer builds. Historical build logs are retained in the private development archive. No original-game runtime comparison or Windows compilation performed.
+
+## Follow-up: player behavior
+
+The player constructor/init/update are 00403790, 00403CE0, 00404050; related movement/bounds helper 00403C60, camera follow 004038F0, input 00407040/004070A0, related collision callbacks and hit registration. Recover input/button semantics and velocity/position fields before filling EntityHooks. Cross-check original Win32 input and screen coordinates before SDL3 adaptation. Source redistribution rights remain unverified.

@@ -1,0 +1,47 @@
+Original PE SHA256: 66c03ec361a55452632eea529c0fcc22f191f760dd669a5eb32548425cbd772b
+SDL3 source archive SHA256: 9850235fa6c9e99631dbe6f30dd620e4fba2e9c879b551a8c479e505e9e3f617
+
+Atlas table VA 0044C440, file offset 0004C440, stride 36 bytes, 18 entries
+index texture x y width height anchor_x anchor_y initial_uv0 initial_uv1
+0 3 0.0 0.0 160.0 160.0 0.0 0.0 0.0 0.0
+1 3 160.0 0.0 352.0 96.0 -160.0 0.0 0.0 0.0
+2 3 0.0 160.0 128.0 96.0 -512.0 0.0 0.0 0.0
+3 3 192.0 96.0 320.0 112.0 160.0 56.0 0.0 0.0
+4 2 96.0 0.0 32.0 32.0 16.0 0.0 0.0 0.0
+5 2 0.0 0.0 96.0 32.0 48.0 0.0 0.0 0.0
+6 2 0.0 32.0 160.0 32.0 80.0 0.0 0.0 0.0
+7 2 0.0 96.0 256.0 32.0 128.0 0.0 0.0 0.0
+8 2 128.0 0.0 40.0 32.0 24.0 0.0 0.0 0.0
+9 2 168.0 0.0 40.0 32.0 16.0 0.0 0.0 0.0
+10 2 224.0 0.0 32.0 40.0 16.0 0.0 0.0 0.0
+11 2 224.0 40.0 32.0 40.0 16.0 0.0 0.0 0.0
+12 7 0.0 0.0 23.0 40.0 12.0 20.0 0.0 0.0
+13 7 64.0 0.0 39.0 64.0 20.0 24.0 0.0 0.0
+14 7 32.0 0.0 23.0 40.0 12.0 26.0 0.0 0.0
+15 7 0.0 48.0 16.0 22.0 0.0 22.0 0.0 0.0
+16 7 16.0 48.0 9.0 12.0 0.0 12.0 0.0 0.0
+17 9 0.0 0.0 128.0 128.0 64.0 64.0 0.0 0.0
+
+Core indicator vertices at VA 004416F8: (0.0, -9.0, 6.0, 9.0, -6.0, 9.0)
+
+Original texture and cue tables (binary-backed)
+0044C0B0: 0044128C font00.png
+0044C0B4: 00441280 font01.png
+0044C0B8: 00441274 but00.png
+0044C0BC: 00441268 title.png
+0044C0C0: 0044125C bg00.png
+0044C0C4: 00441250 bg01.png
+0044C0C8: 00441244 bg02.png
+0044C0CC: 00441238 char00.png
+0044C0D0: 0044122C char01.png
+0044C0D4: 00441220 char02.png
+0044C6C8: 00441D48 sy_push.ogg
+0044C6CC: 00441D3C sy_sel.ogg
+0044C6D0: 00441D2C gm_bomb_em1.ogg
+0044C6D4: 00441D1C gm_bomb_em2.ogg
+0044C6D8: 00441D0C gm_bomb_pl.ogg
+0044C6DC: 00441CFC gm_boost.ogg
+0044C6E0: 00441CEC gm_capture.ogg
+0044C6E4: 00441CDC gm_fire_em.ogg
+0044C6E8: 00441CCC gm_generate.ogg
+0044C6EC: 00441CBC gm_strike.ogg

@@ -1,0 +1,258 @@
+{
+  "source_archive": "rh093.zip",
+  "archive_sha256": "fb32488d99260d5d88d70e8c6ce8af01c7e2869268ef34f5d2bb8b02d2983b48",
+  "version": "0.93",
+  "release_date": "2012-06-16",
+  "executable": {
+    "file": "rh.exe",
+    "size": 385024,
+    "sha256": "66c03ec361a55452632eea529c0fcc22f191f760dd669a5eb32548425cbd772b",
+    "machine": "PE32 i386",
+    "image_base": "0x00400000",
+    "imports": [
+      "KERNEL32.dll",
+      "USER32.dll",
+      "d3d9.dll",
+      "DSOUND.dll",
+      "WINMM.dll",
+      "COMCTL32.dll",
+      "GDI32.dll"
+    ]
+  },
+  "assets": [
+    {
+      "file": "data/bg00.png",
+      "bytes": 25262,
+      "sha256": "d4e6684564e2525f235505f50d991212f5e894e6a443a0cc3cf4d468eeea22d4",
+      "width": 256,
+      "height": 256,
+      "bit_depth": 8,
+      "color_type": 2,
+      "format": "RGB"
+    },
+    {
+      "file": "data/bg01.png",
+      "bytes": 27648,
+      "sha256": "daedab38107cbade0b30101dd52ef584f7883168b1a959173717925e9b681900",
+      "width": 256,
+      "height": 256,
+      "bit_depth": 8,
+      "color_type": 2,
+      "format": "RGB"
+    },
+    {
+      "file": "data/bg02.png",
+      "bytes": 26432,
+      "sha256": "a91eacb0e8cb28bfc9e7de2fe539c97bbef8710e3dabc7b12fd589dead72efbe",
+      "width": 256,
+      "height": 64,
+      "bit_depth": 8,
+      "color_type": 6,
+      "format": "RGBA"
+    },
+    {
+      "file": "data/but00.png",
+      "bytes": 3090,
+      "sha256": "cea71b0dda2190d8fdf3c7a1b2c0b52a3da8ee06ddc8940b93fda49ce5033cc2",
+      "width": 256,
+      "height": 128,
+      "bit_depth": 8,
+      "color_type": 6,
+      "format": "RGBA"
+    },
+    {
+      "file": "data/char00.png",
+      "bytes": 5972,
+      "sha256": "4f774687aff31ae2cb756e3fe9d109aa5dfd984c330ed2d343b92a444283a426",
+      "width": 128,
+      "height": 128,
+      "bit_depth": 8,
+      "color_type": 6,
+      "format": "RGBA"
+    },
+    {
+      "file": "data/char01.png",
+      "bytes": 7973,
+      "sha256": "88c379d5b998bba2668b881ee050718e6537201810cf2884bba82ae16e388a14",
+      "width": 128,
+      "height": 64,
+      "bit_depth": 8,
+      "color_type": 2,
+      "format": "RGB"
+    },
+    {
+      "file": "data/char02.png",
+      "bytes": 3477,
+      "sha256": "b3cec530de494f2a888f3bed01d52e0a799f67f743b5409a07edad039824f9da",
+      "width": 128,
+      "height": 128,
+      "bit_depth": 8,
+      "color_type": 2,
+      "format": "RGB"
+    },
+    {
+      "file": "data/font00.png",
+      "bytes": 24386,
+      "sha256": "f19cc38c3b44dd66e14ae5b2a9fbc27f5c6719d185651bc1d25d1c9d74a35863",
+      "width": 256,
+      "height": 256,
+      "bit_depth": 8,
+      "color_type": 6,
+      "format": "RGBA"
+    },
+    {
+      "file": "data/font01.png",
+      "bytes": 12038,
+      "sha256": "81d4f906b2891b2c43cd688c1c1e0131d39d42a7593631347668ef948cdfd6b5",
+      "width": 256,
+      "height": 256,
+      "bit_depth": 8,
+      "color_type": 6,
+      "format": "RGBA"
+    },
+    {
+      "file": "data/gm_bomb_em1.ogg",
+      "bytes": 19031,
+      "sha256": "2b5e47beab5ab9deb85b5a3be9d8cf0cea49c86b9ae8eba7a5bc3d3746f3b31a",
+      "codec": "vorbis",
+      "sample_rate": 44100,
+      "channels": 1,
+      "duration_seconds": 1.881995
+    },
+    {
+      "file": "data/gm_bomb_em2.ogg",
+      "bytes": 23323,
+      "sha256": "27726e56db949f09c0bddd400f2ba2773ab0766b60de1393022876912fcdddcd",
+      "codec": "vorbis",
+      "sample_rate": 44100,
+      "channels": 1,
+      "duration_seconds": 2.267846
+    },
+    {
+      "file": "data/gm_bomb_pl.ogg",
+      "bytes": 21178,
+      "sha256": "0b8d05739c43654dc6f2a169beb2f2740453e65ba1eea1f3988937c66279fac8",
+      "codec": "vorbis",
+      "sample_rate": 44100,
+      "channels": 1,
+      "duration_seconds": 2.016463
+    },
+    {
+      "file": "data/gm_boost.ogg",
+      "bytes": 9637,
+      "sha256": "032799029ce141edac2cd23e8ad980ad6ef7eaa3cbfffe01fae5e439aa08d657",
+      "codec": "vorbis",
+      "sample_rate": 44100,
+      "channels": 1,
+      "duration_seconds": 0.621134
+    },
+    {
+      "file": "data/gm_capture.ogg",
+      "bytes": 12574,
+      "sha256": "b7a7d75e193bfff7fbedba5c3784926879ee62bb977c7704e5df62e9a0170abc",
+      "codec": "vorbis",
+      "sample_rate": 44100,
+      "channels": 1,
+      "duration_seconds": 0.986848
+    },
+    {
+      "file": "data/gm_fire_em.ogg",
+      "bytes": 8268,
+      "sha256": "2040ba403f35e24b765584c994165664fd4c41e93ff6840810eecd633bfa265b",
+      "codec": "vorbis",
+      "sample_rate": 44100,
+      "channels": 1,
+      "duration_seconds": 0.531066
+    },
+    {
+      "file": "data/gm_generate.ogg",
+      "bytes": 24314,
+      "sha256": "fe228625309f17505f279fdb80435838256e46717cd9bccfadc52771e8be55eb",
+      "codec": "vorbis",
+      "sample_rate": 44100,
+      "channels": 1,
+      "duration_seconds": 2.252336
+    },
+    {
+      "file": "data/gm_strike.ogg",
+      "bytes": 10279,
+      "sha256": "47c29c1e02447cfdd8292524d95d6ac3674d5fc7698a853f71fdd5ae89ef4613",
+      "codec": "vorbis",
+      "sample_rate": 44100,
+      "channels": 1,
+      "duration_seconds": 0.773923
+    },
+    {
+      "file": "data/sy_push.ogg",
+      "bytes": 9041,
+      "sha256": "9c6fbf2e7e4f9bbb9b855441b5cc662d5eb86ea1ae664d347f7d203e51c9c634",
+      "codec": "vorbis",
+      "sample_rate": 44100,
+      "channels": 1,
+      "duration_seconds": 0.481814
+    },
+    {
+      "file": "data/sy_sel.ogg",
+      "bytes": 5724,
+      "sha256": "82ee04b079a48577c8960dff164cc886f257e8c6be659b94435cbe4d7941b135",
+      "codec": "vorbis",
+      "sample_rate": 44100,
+      "channels": 1,
+      "duration_seconds": 0.25932
+    },
+    {
+      "file": "data/title.png",
+      "bytes": 49857,
+      "sha256": "dcc6280e0716ce0a06852e8c32a3388e0028ab6311bfcb6e69b223e70b238488",
+      "width": 512,
+      "height": 256,
+      "bit_depth": 8,
+      "color_type": 6,
+      "format": "RGBA"
+    }
+  ],
+  "replays": [
+    {
+      "file": "rec/demo01.rec",
+      "bytes": 9058,
+      "sha256": "29198fd411333709e4b46201b9f37d2ac915f51dae60a90cc560a199ca0419f3",
+      "version": 91,
+      "frames": 1501,
+      "seed": 5407,
+      "header_size": 52,
+      "gesture_threshold": 70,
+      "stage": 10,
+      "remaining_ticks": 7200,
+      "score": 0,
+      "position": [
+        -17.292922973632812,
+        35.27387237548828
+      ],
+      "velocity": [
+        -276.0,
+        -30.0
+      ]
+    },
+    {
+      "file": "rec/demo02.rec",
+      "bytes": 8608,
+      "sha256": "b6b8f5ec087b0468ac6f067e6d68c6bad43a632828bcba8b8080bd6bef0c63cb",
+      "version": 91,
+      "frames": 1426,
+      "seed": 20046,
+      "header_size": 52,
+      "gesture_threshold": 70,
+      "stage": 6,
+      "remaining_ticks": 5522,
+      "score": 242600,
+      "position": [
+        -36.91742706298828,
+        -137.34246826171875
+      ],
+      "velocity": [
+        0.0,
+        0.0
+      ]
+    }
+  ]
+}

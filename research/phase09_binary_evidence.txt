@@ -1,0 +1,58 @@
+Phase 9 original executable evidence
+Input rh.exe from rh093.zip; raw PE virtual addresses.
+Title controls: VA 0044C2C0, six 24-byte descriptors.
+Fields: group, flags, x, y, four remaining 16-bit fields, renderer and payload pointer.
+0044C2C0: (0, 0, 0, 0, 0, 0, 0, 0) render=0044C40C payload=00441B30
+0044C2D8: (0, 0, 0, 48, 0, 0, 0, 0) render=0044C40C payload=00441B28
+0044C2F0: (0, 0, 0, 96, 0, 0, 0, 0) render=0044C40C payload=00441B20
+0044C308: (0, 0, 0, 144, 0, 0, 0, 0) render=0044C40C payload=00441B18
+0044C320: (0, 1, -56, 216, 0, 0, 0, 0) render=0044C3D8 payload=00000008
+0044C338: (0, 1, 56, 216, 0, 0, 0, 0) render=0044C3D8 payload=00000009
+
+Option groups: VA 0044C6F0, nine 16-byte descriptors.
+0044C6F0: SCREEN MODE first=0 count=2 x=0.0 y=0.0
+0044C700: BGM VOLUME first=2 count=2 x=0.0 y=0.0
+0044C710: SE VOLUME first=4 count=2 x=0.0 y=0.0
+0044C720: BOOST ADJUST first=6 count=2 x=0.0 y=0.0
+0044C730: REPLAY SAVE first=8 count=2 x=0.0 y=0.0
+0044C740: R-BUTTON PAUSE first=10 count=2 x=0.0 y=0.0
+0044C750: BG EFFECT first=12 count=2 x=0.0 y=0.0
+0044C760: GAME EFFECT first=14 count=2 x=0.0 y=0.0
+0044C770: SCORE RESET first=16 count=1 x=0.0 y=0.0
+
+Option controls: VA 0044C780, seventeen 24-byte descriptors.
+0044C780: (0, 32, -52, 14, 0, 0, 0, 0) render=0044C3F4 payload=00441E3C
+0044C798: (0, 32, 52, 14, 0, 0, 0, 0) render=0044C3F4 payload=00441E34
+0044C7B0: (1, 0, -72, 14, 0, 0, 0, 0) render=0044C3D8 payload=00000008
+0044C7C8: (1, 0, 72, 14, 0, 0, 0, 0) render=0044C3D8 payload=00000009
+0044C7E0: (2, 0, -72, 14, 0, 0, 0, 0) render=0044C3D8 payload=00000008
+0044C7F8: (2, 0, 72, 14, 0, 0, 0, 0) render=0044C3D8 payload=00000009
+0044C810: (3, 0, -72, 14, 0, 0, 0, 0) render=0044C3D8 payload=00000008
+0044C828: (3, 0, 72, 14, 0, 0, 0, 0) render=0044C3D8 payload=00000009
+0044C840: (4, 32, -52, 14, 0, 0, 0, 0) render=0044C3F4 payload=00441E30
+0044C858: (4, 32, 52, 14, 0, 0, 0, 0) render=0044C3F4 payload=00441E2C
+0044C870: (5, 32, -52, 14, 0, 0, 0, 0) render=0044C3F4 payload=00441E30
+0044C888: (5, 32, 52, 14, 0, 0, 0, 0) render=0044C3F4 payload=00441E2C
+0044C8A0: (6, 32, -52, 14, 0, 0, 0, 0) render=0044C3F4 payload=00441E28
+0044C8B8: (6, 32, 52, 14, 0, 0, 0, 0) render=0044C3F4 payload=00441E24
+0044C8D0: (7, 32, -52, 14, 0, 0, 0, 0) render=0044C3F4 payload=00441E28
+0044C8E8: (7, 32, 52, 14, 0, 0, 0, 0) render=0044C3F4 payload=00441E24
+0044C900: (8, 17, 0, 14, 0, 0, 0, 0) render=0044C40C payload=00441E1C
+
+Option exit descriptor: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 0c c4 44 00 18 1b 44 00
+
+Source export anchors:
+004073B0: lines 8176-8244 -- high-score format and incremental reveal; partial animation
+00407EF0: lines 8729-8862 -- stage selection plus steady-state menu placement; intro transitions pending
+0040B310: lines 11353-11364 -- channel multiplication
+0040B3B0: lines 11380-11401 -- state colors; renderer adaptation
+0040B530: lines 11434-11462 -- state color and centered labels; partial
+004131D0: lines 18815-18871 -- atlas-based button hit geometry; partial flags
+00410750: lines 16307-16360 -- fixed width line measurement; partial
+004107E0: lines 16361-16523 -- glyph selection and advance; SDL sampling; partial
+00409F40: lines 10375-10486 -- score, time and enemy marks; animation approximate
+004098A0: lines 9977-10000 -- ready/GO overlay text and clipping; partial
+0040BF20: lines 11992-12074 -- group/control placement; original binary descriptors
+0040BE30: lines 11942-11991 -- option headings and numeric labels; partial
+0040BB70: lines 11827-11941 -- option selection and value changes; keyboard adapter
+0040C130: lines 12119-12151 -- options screen exit and title placement; partial

@@ -1,0 +1,90 @@
+{
+  "\\prog\\hlib\\source\\g2d\\base\\g2d_drawbuf.cpp": [
+    "0x00413D50"
+  ],
+  "\\prog\\hlib\\source\\g2d\\drawpkt\\g2d_drawpktmgr.cpp": [
+    "0x0040F9A0"
+  ],
+  "\\prog\\hlib\\source\\g2d\\font\\g2d_fonttex.cpp": [
+    "0x00410690"
+  ],
+  "\\prog\\hlib\\source\\g2d\\g2d_graphic.cpp": [
+    "0x0040F450"
+  ],
+  "\\prog\\hlib\\source\\g2d\\texture\\g2d_texture.cpp": [
+    "0x0040DCC0",
+    "0x0040DF10"
+  ],
+  "\\prog\\hlib\\source\\g2d\\texture\\imgfile\\g2d_imgfile.cpp": [
+    "0x00413920",
+    "0x00413980"
+  ],
+  "\\prog\\hlib\\source\\inf\\inf_2dpatmgr.cpp": [
+    "0x00412DB0"
+  ],
+  "\\prog\\hlib\\source\\inf\\inf_2dpatmgr_tbl.cpp": [
+    "0x00413400"
+  ],
+  "\\prog\\hlib\\source\\inf\\inf_button.cpp": [
+    "0x00413330"
+  ],
+  "\\prog\\hlib\\source\\snd\\buf\\snd_buf_static.cpp": [
+    "0x004135F0"
+  ],
+  "\\prog\\hlib\\source\\snd\\buf\\snd_file_wav.cpp": [
+    "0x004142C0"
+  ],
+  "\\prog\\hlib\\source\\sys\\file\\sys_asyncloader.cpp": [
+    "0x00410170",
+    "0x00410260",
+    "0x00410320"
+  ],
+  "\\prog\\hlib\\source\\sys\\file\\sys_file.cpp": [
+    "0x00410B50"
+  ],
+  "\\prog\\hlib\\source\\sys\\file\\sys_loadmgr.cpp": [
+    "0x0040DAA0"
+  ],
+  "\\prog\\hlib\\source\\sys\\frame\\sys_vframe.cpp": [
+    "0x0040FC10"
+  ],
+  "\\prog\\hlib\\source\\sys\\obj\\sys_limitobj.cpp": [
+    "0x00412860"
+  ],
+  "\\prog\\hlib\\source\\win\\win_base.cpp": [
+    "0x00411650"
+  ],
+  "\\prog\\hlib\\source\\win\\win_mainwnd.cpp": [
+    "0x00410EF0"
+  ],
+  "\\prog\\rh\\source\\app_info.cpp": [
+    "0x004011F0"
+  ],
+  "\\prog\\rh\\source\\app_main.cpp": [
+    "0x004015B0"
+  ],
+  "\\prog\\rh\\source\\app_savedata.cpp": [
+    "0x00402020"
+  ],
+  "\\prog\\rh\\source\\chara\\chara_mgr.cpp": [
+    "0x00403410"
+  ],
+  "\\prog\\rh\\source\\game\\game_move.cpp": [
+    "0x00408E80"
+  ],
+  "\\prog\\rh\\source\\hit\\hit_mgr.cpp": [
+    "0x0040D500"
+  ],
+  "\\prog\\rh\\source\\replay\\replay_filemgr.cpp": [
+    "0x0040D340"
+  ],
+  "\\prog\\rh\\source\\sound\\app_sound.cpp": [
+    "0x0040B770"
+  ],
+  "d:\\prog\\hlib\\source\\snd\\buf\\./snd_buf.inl": [
+    "0x00413470"
+  ],
+  "d:\\prog\\hlib\\source\\sys\\frame\\./sys_sleep.inl": [
+    "0x0040FCA0"
+  ]
+}

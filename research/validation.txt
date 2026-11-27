@@ -1,0 +1,117 @@
+RAY-HOUND repository cleanup: fresh Linux Release build
+Compiler: GNU C++ 14.2.0; SDL3 3.4.20 installed from supplied source.
+Original game fixtures supplied locally. Software rendering/dummy drivers for SDL checks.
+This validates the renamed project, not original-executable equivalence.
+
+--- CONFIG ---
+-- The CXX compiler identification is GNU 14.2.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done (0.2s)
+-- Generating done (0.0s)
+-- Build files have been written to: /tmp/rh-clean-build
+
+
+--- BUILD ---
+[  2%] Building CXX object CMakeFiles/rh_core.dir/src/process.cpp.o
+[  5%] Building CXX object CMakeFiles/rh_core.dir/src/app_main.cpp.o
+[  8%] Building CXX object CMakeFiles/rh_core.dir/src/frame_clock.cpp.o
+[ 11%] Building CXX object CMakeFiles/rh_core.dir/src/app_info.cpp.o
+[ 13%] Building CXX object CMakeFiles/rh_core.dir/src/app_states.cpp.o
+[ 16%] Building CXX object CMakeFiles/rh_core.dir/src/entities.cpp.o
+[ 19%] Building CXX object CMakeFiles/rh_core.dir/src/player.cpp.o
+[ 22%] Building CXX object CMakeFiles/rh_core.dir/src/combat.cpp.o
+[ 25%] Building CXX object CMakeFiles/rh_core.dir/src/effects.cpp.o
+[ 27%] Building CXX object CMakeFiles/rh_core.dir/src/collision.cpp.o
+[ 33%] Building CXX object CMakeFiles/rh_core.dir/src/session.cpp.o
+[ 33%] Building CXX object CMakeFiles/rh_core.dir/src/persistence.cpp.o
+[ 36%] Building CXX object CMakeFiles/rh_core.dir/src/scene.cpp.o
+[ 38%] Linking CXX static library librh_core.a
+[ 38%] Built target rh_core
+[ 44%] Building CXX object CMakeFiles/rh_entities_tests.dir/tests/test_entities.cpp.o
+[ 44%] Building CXX object CMakeFiles/rh_tests.dir/tests/test_main.cpp.o
+[ 47%] Building CXX object CMakeFiles/rh_player_tests.dir/tests/test_player.cpp.o
+[ 50%] Building CXX object CMakeFiles/rh_states_tests.dir/tests/test_states.cpp.o
+[ 52%] Linking CXX executable rh_player_tests
+[ 52%] Built target rh_player_tests
+[ 55%] Building CXX object CMakeFiles/rh_combat_tests.dir/tests/test_combat.cpp.o
+[ 58%] Linking CXX executable rh_entities_tests
+[ 61%] Linking CXX executable rh_states_tests
+[ 61%] Built target rh_entities_tests
+[ 63%] Linking CXX executable rh_tests
+[ 66%] Building CXX object CMakeFiles/rh_collision_tests.dir/tests/test_collision.cpp.o
+[ 66%] Built target rh_states_tests
+[ 66%] Built target rh_tests
+[ 69%] Building CXX object CMakeFiles/rh_session_tests.dir/tests/test_session.cpp.o
+[ 72%] Building CXX object CMakeFiles/rayhound.dir/src/sdl_frontend.cpp.o
+[ 75%] Linking CXX executable rh_combat_tests
+[ 75%] Built target rh_combat_tests
+[ 77%] Building CXX object CMakeFiles/rh_presentation_tests.dir/tests/test_presentation.cpp.o
+[ 80%] Linking CXX executable rh_presentation_tests
+[ 83%] Linking CXX executable rh_collision_tests
+[ 83%] Built target rh_presentation_tests
+[ 86%] Building CXX object CMakeFiles/rh_polish_tests.dir/tests/test_polish.cpp.o
+[ 86%] Built target rh_collision_tests
+[ 88%] Building CXX object CMakeFiles/rh_replay_inspect.dir/tools/replay_inspect.cpp.o
+[ 91%] Linking CXX executable rh_session_tests
+[ 91%] Built target rh_session_tests
+[ 94%] Linking CXX executable rh_replay_inspect
+[ 94%] Built target rh_replay_inspect
+[ 97%] Linking CXX executable rh_polish_tests
+[ 97%] Built target rh_polish_tests
+[100%] Linking CXX executable rayhound
+[100%] Built target rayhound
+
+
+--- TESTS ---
+Internal ctest changing into directory: /tmp/rh-clean-build
+Test project /tmp/rh-clean-build
+      Start  1: rh_core_tests
+ 1/21 Test  #1: rh_core_tests ....................   Passed    0.00 sec
+      Start  2: rh_states_tests
+ 2/21 Test  #2: rh_states_tests ..................   Passed    0.00 sec
+      Start  3: rh_entities_tests
+ 3/21 Test  #3: rh_entities_tests ................   Passed    0.00 sec
+      Start  4: rh_player_tests
+ 4/21 Test  #4: rh_player_tests ..................   Passed    0.00 sec
+      Start  5: rh_combat_tests
+ 5/21 Test  #5: rh_combat_tests ..................   Passed    0.01 sec
+      Start  6: rh_collision_tests
+ 6/21 Test  #6: rh_collision_tests ...............   Passed    0.01 sec
+      Start  7: rh_session_tests
+ 7/21 Test  #7: rh_session_tests .................   Passed    0.00 sec
+      Start  8: rh_original_replay_fixtures
+ 8/21 Test  #8: rh_original_replay_fixtures ......   Passed    0.01 sec
+      Start  9: rh_sdl_title_smoke
+ 9/21 Test  #9: rh_sdl_title_smoke ...............   Passed    0.03 sec
+      Start 10: rh_sdl_game_smoke
+10/21 Test #10: rh_sdl_game_smoke ................   Passed    1.11 sec
+      Start 11: rh_sdl_replay_smoke
+11/21 Test #11: rh_sdl_replay_smoke ..............   Passed    1.14 sec
+      Start 12: rh_sdl_ui_smoke
+12/21 Test #12: rh_sdl_ui_smoke ..................   Passed    0.18 sec
+      Start 13: rh_sdl_audio_smoke
+13/21 Test #13: rh_sdl_audio_smoke ...............   Passed    1.17 sec
+      Start 14: rh_presentation_tests
+14/21 Test #14: rh_presentation_tests ............   Passed    0.00 sec
+      Start 15: rh_sdl_demo01_full
+15/21 Test #15: rh_sdl_demo01_full ...............   Passed    9.01 sec
+      Start 16: rh_sdl_demo02_full
+16/21 Test #16: rh_sdl_demo02_full ...............   Passed    7.35 sec
+      Start 17: rh_polish_tests
+17/21 Test #17: rh_polish_tests ..................   Passed    0.01 sec
+      Start 18: rh_sdl_bad_stage
+18/21 Test #18: rh_sdl_bad_stage .................   Passed    0.00 sec
+      Start 19: rh_sdl_bad_count
+19/21 Test #19: rh_sdl_bad_count .................   Passed    0.00 sec
+      Start 20: rh_replay_trace01
+20/21 Test #20: rh_replay_trace01 ................   Passed    0.01 sec
+      Start 21: rh_replay_trace02
+21/21 Test #21: rh_replay_trace02 ................   Passed    0.01 sec
+
+100% tests passed, 0 tests failed out of 21
+
+Total Test time (real) =  20.07 sec
